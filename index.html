@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاكي لوحة الاتصالات Y-0024</title>
+<meta name="description" content="محاكي تفاعلي لتوصيل تجارب مجموعة تدريب الاتصالات Yildirim Y-0024: مهتزات ومرشحات وتعديل مطالي وترددي، مع دروس وامتحان تجريبي.">
+<meta name="theme-color" content="#b8456f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="محاكي الاتصالات">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zain:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#faf6f7;--card:#ffffff;--ink:#2b2027;--soft:#7d6c75;
+--pink:#e8a3bd;--deep:#b8456f;--line:#eee3e8;--blush:#fbeef3;
+--grad:#fbeef3;--gbtn:#b8456f;
+--ok:#1d7a4c;--okbg:#e8f5ee;--bad:#b4334f;--badbg:#fcebef;
+--board:#efece6;--unit:#e7e3dc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);touch-action:manipulation;color:var(--ink);font:17px/1.55 Zain,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.15;margin:0}
+.top{display:flex;align-items:center;gap:12px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--line);color:var(--ink);position:sticky;top:0;z-index:3}
+.top h1{font-size:24px;font-weight:800;flex:1;letter-spacing:0}
+.top h1::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--deep);margin-inline-end:10px;vertical-align:middle}
+.top button{background:transparent;border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px;color:var(--deep);font-weight:700;cursor:pointer}
+.wrap{max-width:1320px;margin:0 auto;padding:14px 16px 40px}
+.btn{border:1px solid var(--line);border-radius:12px;padding:9px 16px;min-height:44px;font-weight:700;cursor:pointer;background:#fff;color:var(--ink)}
+.btn.main{background:var(--deep);border-color:var(--deep);color:#fff}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.top button:focus-visible,.card:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.rule{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.rule h2{font-size:22px;color:var(--ink);font-weight:800;margin-bottom:8px}
+.rule ol{margin:6px 0;padding-inline-start:22px}
+.rule li{margin:3px 0}
+.fam{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:8px}
+.fam th,.fam td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:start;vertical-align:top}
+.fam th{color:var(--soft);font-weight:700;font-size:14px}
+.fam .n{white-space:nowrap;color:var(--soft)}
+.col{display:inline-flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.col span{display:inline-flex;align-items:center;gap:5px;font-size:15px}
+.col i{width:22px;height:6px;border-radius:3px;display:inline-block}
+.mods{display:grid;gap:14px;margin-top:16px}
+.mod h3{font-size:17px;font-weight:700;margin:10px 2px 8px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;transition:border-color .15s;padding:12px 14px;text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:112px}
+.card b{font-size:18px;font-weight:700}
+.card:hover{border-color:var(--pink)}
+.card small{color:var(--soft);font-size:14px;line-height:1.35}
+.stars{display:flex;gap:4px;margin-top:auto}
+.stars i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.stars i.on{background:var(--deep)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* lab */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start}
+@media(max-width:1000px){.lab{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
+.bench{background:#fff;border-radius:18px;border:1px solid var(--line);padding:6px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.bench svg{display:block;width:100%;height:auto;direction:ltr}
+.side{display:flex;flex-direction:column;gap:10px}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.lesson{background:var(--blush);border-color:transparent}
+.lesson summary{cursor:pointer}
+.lesson h3{font-size:16px;font-weight:700;color:var(--deep);margin:10px 0 2px}
+.lesson ol{margin:4px 0;padding-inline-start:22px}
+.law{direction:ltr;text-align:center;font:700 16px/1.6 Cambria,serif;background:#fff;border-radius:12px;padding:6px 10px;color:var(--deep)}
+.score{font-size:64px;font-weight:800;color:var(--deep);line-height:1}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;border-radius:8px;background:var(--gbtn)}
+.bar span:nth-child(2){background:var(--blush);border-radius:8px}
+.box h2{font-size:22px}
+.sub{color:var(--soft);font-size:15px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.tabs{background:var(--bg);border-radius:12px;padding:4px;gap:4px}
+.tabs button{border:0;background:transparent;border-radius:9px;min-height:40px;font-weight:700;cursor:pointer;color:var(--soft)}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--deep);box-shadow:0 1px 3px #0000001a}
+.qs{list-style:none;padding:0;margin:6px 0}
+.qs li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px dashed var(--line)}
+.qs li:last-child{border:0}
+.tick{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;color:#fff;font-size:14px;margin-top:2px}
+.tick.on{background:var(--ok);border-color:var(--ok)}
+.msg{border-radius:12px;padding:10px 12px;font-size:16px}
+.msg.ok{background:var(--okbg);color:var(--ok);font-weight:700}
+.msg.bad{background:var(--badbg);color:var(--bad)}
+.msg.info{background:var(--blush);color:var(--deep)}
+.msg ul{margin:4px 0;padding-inline-start:20px;font-weight:400;color:var(--ink)}
+.ctl{display:grid;gap:8px;margin-top:8px}
+.ctl label{display:grid;gap:2px;font-weight:700;font-size:15px}
+.ctl input[type=range]{width:100%;height:32px;accent-color:var(--pink)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:40px;padding:0 12px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.read{direction:ltr;unicode-bidi:plaintext;text-align:left;font:700 16px/1.5 Consolas,monospace;background:#1f1a1d;color:#f6e7ee;border-radius:12px;padding:8px 12px;white-space:pre-wrap}
+details.qa{border-bottom:1px dashed var(--line);padding:6px 0}
+details.qa summary{cursor:pointer;font-weight:800;min-height:32px}
+details.qa p{margin:4px 0 2px;color:var(--deep)}
+.big{font-size:26px;font-weight:800;color:var(--deep);font-variant-numeric:tabular-nums}
+.tb{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tablemini{width:100%;border-collapse:collapse;font-size:14px;direction:ltr}
+.tablemini td,.tablemini th{border:1px solid var(--line);padding:2px 4px;text-align:center}
+.tablemini td.cur{background:var(--deep);color:#fff;font-weight:700}
+.dlg{position:fixed;inset:0;background:#0006;display:grid;place-items:center;padding:16px;z-index:5}
+.dlg .box{max-width:520px;width:100%}
+.dlg ol{padding-inline-start:22px;margin:8px 0}
+.dlg li{margin:6px 0}
+.ico{display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid var(--line);border-radius:8px;vertical-align:middle;margin:0 4px}
+@media(max-width:600px){#instBtn{display:none}}
+/* svg */
+.jk{cursor:pointer}
+.jk .hit{fill:transparent}
+.jk .ring{stroke-width:3}
+.jk.sel .ring{stroke:#e0457b!important;stroke-width:6}
+.jk.hint .ring{animation:blink .8s infinite}
+@keyframes blink{50%{stroke:#ffd400;stroke-width:8}}
+.wire{fill:none;stroke-linecap:round;cursor:pointer}
+.wire.bad{stroke-dasharray:10 7}
+.lbl{font:700 13px Consolas,Arial,sans-serif;fill:#2b2b2b;text-anchor:middle;pointer-events:none}
+.ttl{font:800 12px Arial,sans-serif;fill:#2b2b2b;pointer-events:none}
+.mtl{font:800 15px Arial,sans-serif;fill:#1d1d1d;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.jk.hint .ring{animation:none;stroke:#ffd400;stroke-width:8}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1 id="ttl">محاكي لوحة الاتصالات Y-0024</h1>
+<button id="instBtn">ضعيه على الشاشة الرئيسية</button>
+<button id="homeBtn" hidden>كل التجارب</button>
+</header>
+<main class="wrap" id="app"><p>يحمّل المحاكي...</p></main>
+<div id="dlg"></div>
+
+<script>
+{
+/* ---------------- bench geometry: the main unit as on the real board ---------------- */
+/* main unit drawn from the photo of the real board: photo coords mapped by U() */
+const U=(x,y)=>[10+(x-80)*.8216,625+(y-100)*.82];
+const SRC=[
+ ['PS01',[80,100,357,390],'PS01','ADJUSTABLE POWER SUPPLY',[['n','−','bad1',290,345],['p','+','bad1',320,345]]],
+ ['PS02',[80,390,217,570],'PS02','SYMMETRIC POWER SUPPLY',[['n','−5V','ps-',115,530],['g','0','psg',148,530],['p','+5V','ps+',180,530]]],
+ ['PS03',[217,390,355,570],'PS03','SYMMETRIC POWER SUPPLY',[['n','−12V','ps-',253,530],['g','0','psg',287,530],['p','+12V','ps+',320,530]]],
+ ['OSC02',[355,195,592,447],'OSC02','DATA OSCILLATOR',[['g','GND','srcg',532,385,'b'],['s','DATA','bad2',560,385,'b']]],
+ ['OSC01',[355,447,592,700],'OSC01','RF OSCILLATOR',[['g','GND','srcg',532,635,'b'],['s','SINUS','sig',560,635,'b']]],
+ ['FG02',[592,195,1005,447],'FG02','FUNCTION GENERATOR',[['g','GND','srcg',915,385,'b'],['s','T/S','sig',945,385,'b'],['t','SQUARE','ttl',975,385,'b']]],
+ ['FG01',[592,447,1005,700],'FG01','FUNCTION GENERATOR',[['g','GND','srcg',915,635,'b'],['s','T/S','sig',945,635,'b'],['t','SQUARE','ttl',975,635,'b']]],
+];
+const SCOPE={box:[782,625,208,492],scr:[792,640,188,150],jacks:[['1','CH1','ch',815,1080],['g','GND','chg',886,1080],['2','CH2','ch',957,1080]]};
+const INFO={
+ PS01:'وحدة تغذية متغيرة 0 إلى 18V DC، تيارها 0.7A، وجهدها على الشاشة الرقمية. لا تستعملها تجارب هذا المقرر.',
+ PS02:'تغذية متناظرة −5V / 0 / +5V، تيارها 0.7A، مع ثنائي LED. نستعملها في تجربتي FM (اللوحة 003).',
+ PS03:'تغذية متناظرة −12V / 0 / +12V، تيارها 0.7A. المهتزات تأخذ منها +12V فقط، والمرشحات وDSB تأخذ ±12V.',
+ OSC02:'DATA OSCILLATOR: موجة مربعة 100Hz، ومقبض DUTY-CYCLE، والخرج GND وDATA. لا تستعمله تجارب هذا المقرر.',
+ OSC01:'RF OSCILLATOR: جيبي ثابت 500KHz، ومقبض AMPLITUDE لمطاله. الخرج GND وSINUS. هو الحامل fc في AM وDSB.',
+ FG01:'FUNCTION GENERATOR من 0 إلى 100KHz: المقابض FREQUENCY وSQUARE AMPLITUDE وTRI/SIN AMPLITUDE، والمقبض الكبير تحت FREQUENCY يضرب المجال X1 وX10 وX100 وX1K وX10K. مفتاح TRI/SIN فوق المقابس يختار مثلثي أو جيبي للمقبس T/S. الخرج GND وT/S وSQUARE. هو المعلومات fm ودخل المرشحات.',
+ FG02:'مولّد توابع ثانٍ مثل FG01 تماماً. المقرر يستعمل FG01.',
+ SC:'راسم الإشارة بقناتين: CH1 للدخل، وCH2 للخرج، وGND إلى أرضي اللوحة.'
+};
+const KIND_COLOR={'tp':'#888','ps+':'#d62828','P+':'#d62828','ps-':'#1d4ed8','P-':'#1d4ed8','psg':'#111','srcg':'#111','Pg':'#111','chg':'#111','sig':'#d4a017','ttl':'#d4a017','bad1':'#d62828','bad2':'#d4a017','ch':'#0e9f6e','in':'#d4a017','out':'#d4a017','mon':'#d4a017'};
+
+/* ---------------- experiment panels (jack fractions as on the board drawings) ---------------- */
+const PT={
+ // [id,label,kind,fx,fy,labelPos,name]; fractions of the panel measured on the board photos
+ osc:{j:[['p12','+12V','P+',.12,.2,'l'],['g0','0','Pg',.12,.78,'l'],['sc','SCOPE','out',.92,.63,'l'],['gs','','Pg',.92,.78,'','GND']]},
+ filt:{j:[['p12','+12V','P+',.09,.14,'l'],['g0','0','Pg',.09,.5,'l'],['n12','−12V','P-',.09,.87,'l'],['fg','FG','in',.21,.64,'l'],['s1','SCOPE1','mon',.27,.64,'b'],['fgg','','Pg',.21,.75,'','GND'],['s1g','','Pg',.27,.75,'','GND'],['s2','SCOPE2','out',.9,.64,'b'],['gs','','Pg',.9,.75,'','GND']],link:[['fg','s1']]},
+ am:{j:[['fc','Fc','in',.246,.28,'l'],['fcg','GND','in',.246,.43,'l','GND (موصول بـ Fm)'],['fm','Fm','in',.246,.57,'l'],['fmg','GND','Pg',.246,.7,'l'],['out','AM','out',.8,.56,'b'],['outg','','Pg',.8,.7,'','GND']],link:[['fcg','fm']]},
+ amd:{j:[['in','AM','in',.2,.55,'l'],['ing','','Pg',.2,.69,'','GND'],['out','Fm','out',.78,.55,'b'],['outg','','Pg',.78,.69,'','GND']]},
+ dsb:{j:[['p12','+12V','P+',.098,.19,'l'],['fc','Fc','in',.19,.24,'l'],['fcg','','Pg',.19,.35,'','GND'],['g0','0','Pg',.098,.52,'l'],['fm','Fm','in',.19,.62,'l'],['fmg','','Pg',.19,.73,'','GND'],['n12','−12V','P-',.098,.84,'l'],['out','DSB','out',.91,.62,'b'],['gs','','Pg',.91,.73,'','GND']]},
+ dsbd:{j:[['p12','+12V','P+',.1,.18,'l'],['fc','Fc','in',.17,.29,'l'],['fcg','','Pg',.17,.4,'','GND'],['in','DSB','in',.17,.72,'l'],['g0','0','Pg',.1,.83,'l'],['out','Fm','out',.91,.72,'b'],['gs','','Pg',.91,.84,'','GND']]},
+ fmm:{j:[['p5','+5V','P+',.3,.11,'l'],['g0','0','Pg',.3,.47,'l'],['n5','−5V','P-',.3,.83,'l'],['fm','Fm','in',.34,.62,'l'],['fmg','','Pg',.34,.74,'','GND'],['out','FM','out',.66,.62,'b'],['gs','','Pg',.66,.74,'','GND']]},
+ fmd:{j:[['p5','+5V','P+',.19,.11,'l'],['g0','0','Pg',.19,.5,'l'],['n5','−5V','P-',.19,.84,'l'],['in','FM','in',.23,.64,'l'],['ing','','Pg',.23,.76,'','GND'],['vco','VCO','tp',.33,.67,'b'],['out','Fm','out',.84,.65,'b'],['gs','','Pg',.84,.77,'','GND']]},
+};
+/* knobs, jumpers and chips printed on each panel, so it looks like the board */
+const DECO={
+ 1:[['core',.22,.7,'LA'],['pins',.45,.56,.54,.56,'J1'],['chip',.7,.45,'FET']],
+ 2:[['core',.22,.7,'LA'],['chip',.7,.45,'FET']],
+ 3:[['xtal',.27,.68,'455KHz'],['chip',.7,.45,'FET']],
+ 4:[['pins',.405,.42,.465,.42,'J1'],['pins',.54,.585,.6,.585,'J2'],['chip',.75,.5,'IC 741']],
+ 5:[['pins',.335,.42,.335,.53,'J1'],['pins',.585,.42,.585,.53,'J2'],['chip',.76,.5,'IC 741']],
+ a1:[['core',.49,.43,'L1 L2']],
+ a2:[['toggle',.38,.5,'S1'],['knob',.6,.5,'P 1K/10K']],
+ a3:[['knob',.35,.54,'P'],['chip',.62,.4,'MC1496']],
+ a4:[['knob',.33,.27,'P2 100K'],['knob',.33,.67,'P1 100K'],['chip',.69,.47,'MC1496']],
+ f1:[['knob',.46,.27,'P'],['chip',.57,.4,'LM566']],
+ f2:[['chip',.33,.4,'LM565'],['knob',.47,.33,'P'],['chip',.73,.6,'IC2 741']],
+};
+/* each module as on the real board: row titles, row height weights, experiments with width weights */
+const MODULES={
+ 1:{code:'Y-0024/001',rows:[['OSCILLATORS',215,[[1,'osc','PARALLEL HARTLEY OSCILLATOR',1,1],[2,'osc','COLPITS OSCILLATOR',1,2],[3,'osc','CRYSTAL OSCILLATOR',1,3]]],['FILTERS',284,[[4,'filt','LOW-PASS ACTIVE FILTER',1,4],[5,'filt','HIGH-PASS ACTIVE FILTER',1,5]]]]},
+ 2:{code:'Y-0024/002',rows:[['AMPLITUDE MODULATOR AND AMPLITUDE DEMODULATOR',225,[[1,'am','AMPLITUDE MODULATOR',450,'a1'],[2,'amd','AMPLITUDE DEMODULATOR',575,'a2']]],['DOUBLE SIDE BAND AMPLITUDE MODULATOR AND DOUBLE SIDE BAND AMPLITUDE DEMODULATOR',290,[[3,'dsb','DOUBLE SIDE BAND AMPLITUDE MODULATOR',1,'a3'],[4,'dsbd','DOUBLE SIDE BAND AMPLITUDE DEMODULATOR',1,'a4']]]]},
+ 3:{code:'Y-0024/003',rows:[['FREQUENCY MODULATOR',272,[[1,'fmm','FREQUENCY MODULATOR',1,'f1']]],['FREQUENCY DEMODULATOR',290,[[2,'fmd','FREQUENCY DEMODULATOR',1,'f2']]]]},
+};
+function panelsOf(m){
+ const out=[],R=MODULES[m].rows,top=52,hd=24,avail=600-top-hd*2,tw=R.reduce((a,r)=>a+r[1],0);let y=top;
+ R.forEach((r,ri)=>{const h=avail*r[1]/tw,ws=r[2].reduce((a,c)=>a+c[3],0),W=966;let x=17;y+=hd;
+  r[2].forEach(([num,t,title,wt,dk])=>{const w=W*wt/ws;out.push({id:'P'+num,num,t,title,deco:DECO[dk]||[],row:ri,box:[x,y,w,h]});x+=w});
+  r.y=y-hd;y+=h});
+ return out;
+}
+/* why each wire exists; cat = which of the three questions it answers */
+const W={
+ p12:['pwr','الموجب: +12V من PS03 إلى +12V اللوحة.'],
+ g12:['pwr','الأرضي: 0 من PS03 إلى 0 اللوحة. بلا أرضي لا تكتمل الدارة.'],
+ n12:['pwr','السالب: −12V من PS03 إلى −12V اللوحة، لأن مضخم العمليات يحتاج موجباً وسالباً.'],
+ p5:['pwr','الموجب: +5V من PS02 إلى +5V اللوحة.'],
+ g5:['pwr','الأرضي: 0 من PS02 إلى 0 اللوحة.'],
+ n5:['pwr','السالب: −5V من PS02 إلى −5V اللوحة.'],
+ fg:['sig','الإشارة: T/S من FG01 إلى دخل اللوحة، ومفتاح TRI/SIN فوقه على SIN. لا SQUARE فهو مربع.'],
+ fgg:['sig','أرضي المولّد إلى أرضي اللوحة: أرضي المولّدات مستقل عن أرضي التغذية.'],
+ osc:['sig','الحامل: SINUS من OSC01 (500KHz) إلى Fc.'],
+ oscg:['sig','GND من OSC01 إلى أرضي اللوحة.'],
+ amg:['sig','GND من OSC01 إلى المقبس GND تحت Fc. هذا المقبس موصول داخل اللوحة بـ Fm، فيصير OSC01 وFG01 على التسلسل، كما يقول المقرر.'],
+ ch1:['scp','CH1 على نقطة الدخل، لنقارن الدخل بالخرج.'],
+ ch2:['scp','CH2 على الخرج.'],
+ chout:['scp','قناة الراسم على مخرج اللوحة: هنا نرى الإشارة.'],
+ chg:['scp','أرضي الراسم إلى أرضي اللوحة.'],
+};
+const sol=(...a)=>a;
+const EX=[
+ {id:'e11',m:1,n:'1.1',t:'مهتز هارتلي',en:'PARALLEL HARTLEY OSCILLATOR',P:[['A','osc','EXPERIMENT 1','FET + LC TANK (L1+L2, CA)']],
+  S:sol(['PS03.p','A.p12','p12'],['PS03.g','A.g0','g12'],['SC.1','A.sc','chout'],['SC.g','A.gs','chg']),
+  meas:{'A.sc':'out'},sc:'osc',k:['PS03: +12V و0 فقط','لا شيء: المهتز يولّد إشارته بنفسه','SCOPE ← CH1'],
+  q:[['ما شكل إشارة الخرج؟','موجة جيبية.'],['اقصري J1، ماذا يتغير؟','يبقى المطال ثابتاً، ويتناقص التردد لأن السعة زادت (التردد يتناسب عكساً مع السعة).'],['حرّكي قلب الملف بالمفك، ماذا يتغير؟','يتناقص التردد مع دخول القلب في الملف، ويبقى المطال ثابتاً.'],['قانون التردد؟','f₀ = 1 / (2π√(LA·CA))، وLA = L1 + L2.'],['ما عمل الملف L = 100µH على مصرف FET؟','ملف خانق: إعاقته عالية للترددات العالية فيمنعها من الوصول إلى المنبع، ويخرج الاهتزاز عبر مكثف الربط C2.']]},
+ {id:'e12',m:1,n:'1.2',t:'مهتز كولبتس',en:'COLPITTS OSCILLATOR',P:[['A','osc','EXPERIMENT 2','FET + LC TANK (LA, C1 C2)']],
+  S:sol(['PS03.p','A.p12','p12'],['PS03.g','A.g0','g12'],['SC.1','A.sc','chout'],['SC.g','A.gs','chg']),
+  meas:{'A.sc':'out'},sc:'osc',k:['PS03: +12V و0 فقط','لا شيء: المهتز يولّد إشارته بنفسه','SCOPE ← CH1'],
+  q:[['ما شكل الخرج؟','موجة جيبية sin.'],['اضبطي القلب بالمفك، هل يتغير الخرج؟','نعم: تتغير قيمة الملف فيتغير التردد، لأنه يتعلق بالملف وبـ C1 وC2.'],['ماذا لو أخرجتِ القلب كلياً من الملف LA؟','لا يحدث اهتزاز، فاضبطيه بعناية.'],['الشرط على المكثفين؟','C2 > C1، وهما على التسلسل: C = C1·C2 / (C1 + C2).'],['قانون التردد؟','f₀ = 1 / (2π√(LA·C)).']]},
+ {id:'e13',m:1,n:'1.3',t:'المهتز الكريستالي',en:'CRYSTAL OSCILLATOR',P:[['A','osc','EXPERIMENT 3','XTAL 455kHz + C1 C2']],
+  S:sol(['PS03.p','A.p12','p12'],['PS03.g','A.g0','g12'],['SC.1','A.sc','chout'],['SC.g','A.gs','chg']),
+  meas:{'A.sc':'out'},sc:'xtal',k:['PS03: +12V و0 فقط','لا شيء: المهتز يولّد إشارته بنفسه','SCOPE ← CH1'],
+  q:[['ما تردد الخرج، ولماذا؟','455kHz، لأنه تردد الكريستالة المستعملة.'],['ما الكهرباء الضغطية؟','ضغط على مادة كريستالية بين صفيحتين معدنيتين يجعلها تهتز وتولّد جهداً: Piezo electricity. أشهرها الكوارتز.'],['مزايا الكريستالة؟','ضياعات قليلة، ورنين حاد، وتردد ثابت مع تغيّر الحرارة.'],['على أي مهتز بُني؟','كولبتس: أزلنا الملف ووضعنا الكريستالة، ويجب أن تتوافق C1 وC2 مع ترددها.']]},
+ {id:'e14',m:1,n:'1.4',t:'مرشح تمرير منخفض فعال',en:'LOW-PASS ACTIVE FILTER',P:[['A','filt','EXPERIMENT 4','741 + R2 C1 R3 C2 (LPF)']],
+  S:sol(['PS03.p','A.p12','p12'],['PS03.g','A.g0','g12'],['PS03.n','A.n12','n12'],['FG01.s','A.fg','fg'],['FG01.g','A.g0','fgg'],['SC.1','A.s1','ch1'],['SC.2','A.s2','ch2'],['SC.g','A.gs','chg']),
+  meas:{'A.s1':'in','A.s2':'out'},sc:'lpf',k:['PS03: +12V و0 و−12V','FG01 (T/S) ← FG، جيبية 1Vpp','CH1 ← SCOPE1 (الدخل)، CH2 ← SCOPE2 (الخرج)'],
+  q:[['ربح الجهد عند 100Hz؟','A = V₀/Vᵢ = 1.5، لأن A = 1 + Rf/R1.'],['تردد القطع من الجدول؟','8kHz: الربح صار 1، أي 2/3 من 1.5.'],['تردد القطع نظرياً؟','f = 1/(2πR2C2) = 1/(6.28 × 1k × 22n) = 7.23kHz، والفرق عن الجدول 0.77kHz.'],['المجال الترددي؟','من 100Hz إلى 8kHz.'],['اقصري J1 وJ2؟','السعة تصير 44nF، فينزل تردد القطع إلى نحو 4kHz.']]},
+ {id:'e15',m:1,n:'1.5',t:'مرشح تمرير عالٍ فعال',en:'HIGH-PASS ACTIVE FILTER',P:[['A','filt','EXPERIMENT 5','741 + C1 R2 C2 R3 (HPF)']],
+  S:sol(['PS03.p','A.p12','p12'],['PS03.g','A.g0','g12'],['PS03.n','A.n12','n12'],['FG01.s','A.fg','fg'],['FG01.g','A.g0','fgg'],['SC.1','A.s1','ch1'],['SC.2','A.s2','ch2'],['SC.g','A.gs','chg']),
+  meas:{'A.s1':'in','A.s2':'out'},sc:'hpf',k:['PS03: +12V و0 و−12V','FG01 (T/S) ← FG، جيبية 4kHz و1Vpp','CH1 ← SCOPE1، CH2 ← SCOPE2'],
+  q:[['الربح عند 4kHz؟','A = 0.5.'],['تردد القطع من الجدول؟','6.5kHz، حيث مطال الخرج يساوي مطال الدخل.'],['نظرياً؟','7.23kHz، والفرق 730Hz.'],['المجال الترددي؟','من 6.5kHz حتى أعلى تردد يعمل عنده مضخم العمليات.'],['اقصري J1 وJ2؟','السعة 44nF، فتردد القطع نحو 3.3kHz.']]},
+ {id:'e16',m:1,n:'1.6',t:'مرشح تمرير حزمة فعال',en:'BAND-PASS = LPF + HPF',P:[['A','filt','EXPERIMENT 4','LOW-PASS'],['B','filt','EXPERIMENT 5','HIGH-PASS']],
+  S:sol(['PS03.p','A.p12','p12'],['PS03.p','B.p12','p12'],['PS03.g','A.g0','g12'],['PS03.g','B.g0','g12'],['PS03.n','A.n12','n12'],['PS03.n','B.n12','n12'],['FG01.s','A.fg','fg'],['FG01.g','A.g0','fgg'],['A.s2','B.fg',['sig','خرج المرشح المنخفض SCOPE2 إلى دخل العالي FG: الاثنان على التتالي يعطيان تمرير حزمة.']],['SC.1','A.s1','ch1'],['SC.2','B.s2','ch2'],['SC.g','B.gs','chg']),
+  meas:{'A.s1':'in','B.s2':'out'},sc:'bpf',k:['PS03 إلى اللوحتين: +12V و0 و−12V','FG01 ← FG اللوحة 4، ثم SCOPE2 للوحة 4 ← FG اللوحة 5','CH1 ← SCOPE1 (لوحة 4)، CH2 ← SCOPE2 (لوحة 5)'],
+  q:[['كيف نحصل على تمرير حزمة؟','مرشح منخفض ثم عالٍ على التتالي، وتردداتا القطع مختلفتان.'],['وكيف نحصل على منع حزمة؟','بمرشحات ترددات قطعها متشابهة.'],['التردد المركزي من الجدول؟','5kHz، حيث أعظم ربح (2.0).'],['مجال الحزمة؟','من 2.5kHz إلى 11kHz، حيث الربح 1 فأكثر.']]},
+ {id:'e21',m:2,n:'2.1',t:'التعديل المطالي AM',en:'AMPLITUDE MODULATOR',P:[['A','am','EXPERIMENT 1','DIODE + LC (AM)']],
+  S:sol(['OSC01.s','A.fc','osc'],['OSC01.g','A.fcg','amg'],['FG01.s','A.fm','fg'],['FG01.g','A.fmg','fgg'],['SC.1','A.fm','ch1'],['SC.2','A.out','ch2'],['SC.g','A.outg','chg']),
+  meas:{'A.fm':'in','A.out':'out'},sc:'am',k:['لا تغذية: الدارة ثنائي وملف ومكثف، عناصر غير فعالة','OSC01 (SINUS) ← Fc حامل 500kHz و5Vpp؛ FG01 (T/S) ← Fm معلومات 1kHz و1Vpp','CH1 ← Fm، CH2 ← AM'],
+  q:[['ما شكل الخرج؟','إشارة معدلة مطالياً.'],['زيدي fm إلى 2kHz؟','يتغير الغلاف العلوي بالتغير نفسه، والسفلي بصورة متناظرة.'],['زيدي مطال fm ببطء حتى 2Vpp؟','تزيد نسبة التعديل.'],['emax = 1.0Vpp وemin = 0.6Vpp، احسبي m.','m = (1.0 − 0.6)/(1.0 + 0.6) × 100 = 25%.'],['اجعلي مطال المعلومات صفراً؟','يبقى الحامل وحده، بلا معلومات، كالجوانب السلبية لـ AM: استطاعة تُصرف بلا معلومات.']]},
+ {id:'e22',m:2,n:'2.2',t:'فك التعديل المطالي',en:'AM DEMODULATOR (ENVELOPE)',P:[['A','am','EXPERIMENT 1','AM MODULATOR'],['B','amd','EXPERIMENT 2','DIODE + C1 R C2 + S1']],
+  S:sol(['OSC01.s','A.fc','osc'],['OSC01.g','A.fcg','amg'],['FG01.s','A.fm','fg'],['FG01.g','A.fmg','fgg'],['A.out','B.in',['sig','خرج AM للوحة 1 إلى دخل AM للوحة 2: الفاك يأخذ الإشارة المعدلة.']],['A.outg','B.ing',['sig','أرضي اللوحة 1 إلى أرضي اللوحة 2.']],['SC.1','B.in','ch1'],['SC.2','B.out','ch2'],['SC.g','B.outg','chg']),
+  meas:{'B.in':'in','B.out':'out'},sc:'amd',k:['لا تغذية','OSC01 ← Fc وFG01 ← Fm (كتجربة 2.1)، ثم AM ← دخل AM للفاك','CH1 ← AM، CH2 ← Fm خرج الفاك'],
+  q:[['S1 on: ما الدخل والخرج؟','الدخل معدل مطالياً، والخرج القسم الموجب منه فقط (تقويم).'],['افصلي S1؟','الدخل الإشارة المعدلة، والخرج إشارة المعلومات.'],['شرط ثابت الزمن RC؟','أكبر من دور الحامل، وأصغر من دور المعلومات.'],['غيّري تردد fm ومطالها؟','الخرج يتغير وفقاً للتغيرات نفسها في الدخل.'],['ما اسم هذه الدارة؟','الثنائي الكاشف، أو كاشف الغلاف، وهي فك تعديل غير متزامن.']]},
+ {id:'e23',m:2,n:'2.3',t:'التعديل DSB',en:'DOUBLE SIDE BAND AM MODULATOR',P:[['A','dsb','EXPERIMENT 3','MC1496 + P (CARRIER NULL)']],
+  S:sol(['PS03.p','A.p12','p12'],['PS03.g','A.g0','g12'],['PS03.n','A.n12','n12'],['OSC01.s','A.fc','osc'],['OSC01.g','A.gs','oscg'],['FG01.s','A.fm','fg'],['FG01.g','A.gs','fgg'],['SC.1','A.out','chout'],['SC.g','A.gs','chg']),
+  opt:[['SC.2','A.fm']],meas:{'A.fm':'in','A.out':'out'},sc:'dsb',k:['PS03: +12V و0 و−12V (المتكاملة MC1496 فعالة)','OSC01 (SINUS) ← Fc حامل 1Vpp؛ FG01 (T/S) ← Fm 1kHz و400mVpp','CH1 ← DSB (وCH2 ← Fm إن أردتِ المقارنة)'],
+  q:[['مطال المعلومات صفر؟','لا خرج: لا معلومات، والحامل مكبوت أيضاً.'],['مطال المعلومات 600 ثم 800mV؟','يزيد مطال الإشارة DSB.'],['P إلى أقصى اليمين أو اليسار؟','يتحول الخرج إلى تعديل مطالي تقليدي: الحامل لم يعد مكبوتاً.'],['لماذا نكبت الحامل؟','في AM التقليدي يأخذ الحامل نحو 66% من الاستطاعة بلا معلومات، فنكبته لتقل الضياعات.'],['المتكاملة وخصائصها؟','MC1496: أفضل حامل 500kHz، دخل 60mV RMS، وكبت الحامل نحو 65dB.']]},
+ {id:'e24',m:2,n:'2.4',t:'فك التعديل DSB',en:'DSB DEMODULATOR (PRODUCT)',P:[['A','dsb','EXPERIMENT 3','DSB MODULATOR'],['B','dsbd','EXPERIMENT 4','MC1496 PRODUCT DETECTOR']],
+  S:sol(['PS03.p','A.p12','p12'],['PS03.p','B.p12','p12'],['PS03.g','A.g0','g12'],['PS03.g','B.g0','g12'],['PS03.n','A.n12','n12'],['OSC01.s','A.fc','osc'],['OSC01.s','B.fc',['sig','الحامل نفسه من OSC01 إلى Fc الفاك أيضاً: كاشف الضرب يحتاج تزامناً في التردد والطور.']],['OSC01.g','A.gs','oscg'],['FG01.s','A.fm','fg'],['FG01.g','A.gs','fgg'],['A.out','B.in',['sig','خرج DSB للوحة 3 إلى دخل DSB للوحة 4.']],['SC.2','B.out','ch2'],['SC.g','B.gs','chg']),
+  opt:[['SC.1','A.out']],meas:{'A.out':'in','B.out':'out'},sc:'dsbd',k:['PS03 إلى اللوحتين (+12V و0، و−12V للوحة 3)','OSC01 ← Fc في اللوحتين؛ FG01 ← Fm؛ DSB ← DSB','CH1 ← DSB، CH2 ← Fm خرج الفاك'],
+  q:[['ما عمل P1 وP2؟','P1 يضبط مطال الإشارة المعدلة، وP2 مطال الحامل. بلا ضبطهما يتشوه الخرج.'],['لماذا يصل الحامل إلى الفاك أيضاً؟','كاشف الضرب متزامن: يحتاج الحامل نفسه تردداً وطوراً.'],['ما عمل C7 وC8 وP9؟','مرشح تمرير منخفض يحذف التوافقيات غير المرغوبة.'],['ما عمل C9؟','يكبت الانزياح DC الناتج عن الفك.'],['من أين الخرج؟','من المأخذ 12 للمتكاملة MC1496.']]},
+ {id:'e31',m:3,n:'3.1',t:'التعديل الترددي FM',en:'FREQUENCY MODULATOR (LM566 VCO)',P:[['A','fmm','EXPERIMENT 1','LM566 VCO + P']],
+  S:sol(['PS02.p','A.p5','p5'],['PS02.g','A.g0','g5'],['PS02.n','A.n5','n5'],['FG01.s','A.fm','fg'],['FG01.g','A.g0','fgg'],['SC.1','A.fm','ch1'],['SC.2','A.out','ch2'],['SC.g','A.gs','chg']),
+  meas:{'A.fm':'in','A.out':'out'},sc:'fm',k:['PS02: +5V و0 و−5V (لا PS03)','FG01 (T/S) ← Fm فقط؛ الحامل يولّده VCO داخل اللوحة','CH1 ← Fm، CH2 ← FM'],
+  q:[['قبل تطبيق fm؟','نضبط تردد الخرج على 20kHz بالمقسم P: هذا هو الحامل.'],['fm = 1kHz و1Vpp: ما الخرج؟','موجة مربعة معدلة ترددياً: في النصف الموجب لـ fm يتناقص التردد، وفي السالب يزيد. عكسي لأن LM566 يعكس الطور 180°.'],['مطال fm = 2V؟','يزيد انحراف التردد Δf.'],['fm = 2kHz؟','تتغير الترددات أسرع (تضاعفت) دون تغيّر المطال.'],['عرض الحزمة؟','BW = 2(Δf + fm)، قاعدة كارسون.'],['طرق التعديل الترددي؟','الميكروفون السعوي، والثنائي متغير السعة VD، والمهتز المحكوم بالجهد VCO (الأكثر استعمالاً، وهو المستعمل هنا).']]},
+ {id:'e32',m:3,n:'3.2',t:'فك التعديل الترددي',en:'FREQUENCY DEMODULATOR (LM565 PLL)',P:[['A','fmm','EXPERIMENT 1','FM MODULATOR'],['B','fmd','EXPERIMENT 2','LM565 PLL + 741']],
+  S:sol(['PS02.p','A.p5','p5'],['PS02.p','B.p5','p5'],['PS02.g','A.g0','g5'],['PS02.g','B.g0','g5'],['PS02.n','A.n5','n5'],['PS02.n','B.n5','n5'],['FG01.s','A.fm','fg'],['FG01.g','A.g0','fgg'],['A.out','B.in',['sig','خرج FM للوحة 1 إلى دخل FM للوحة 2، وهي الوصلة J1.']],['SC.1','A.fm','ch1'],['SC.2','B.out','ch2'],['SC.g','B.gs','chg']),
+  meas:{'A.fm':'in','B.out':'out'},sc:'fmd',k:['PS02 إلى اللوحتين: +5V و0 و−5V','FG01 ← Fm؛ FM ← FM (J1)','CH1 ← Fm الدخل، CH2 ← Fm خرج الفاك'],
+  q:[['مراحل حلقة القفل الطوري PLL؟','كاشف الطور PD، والمهتز المحكوم بالجهد VCO، ومرشح التمرير المنخفض LPF. المتكاملة LM565.'],['ما القفل lock؟','يتساوى تردد VCO مع تردد الدخل ويبقى عليه.'],['طريقة المميّز؟','مفاضل يحوّل FM إلى AM، ثم كاشف غلاف بثنائي.'],['fc = 20kHz وfm = 1kHz: قارني الدخل بالخرج.','الخرج يشبه الدخل في التردد والشكل.'],['fm = 1.5 و2 و2.5 و3kHz بدخل 200mV؟','الخرج يتبع التردد؛ مطاله في المقرر 2V و2V و1V و0.5V.']]},
+];
+EX.forEach(ex=>{
+ ex.use={};ex.P.forEach(([p,,num])=>ex.use[p]=+num.replace('EXPERIMENT ',''));
+ const al=id=>id.replace(/^([AB])\./,(m0,p)=>'P'+ex.use[p]+'.');
+ ex.S=ex.S.map(w=>[al(w[0]),al(w[1]),w[2]]);ex.opt=(ex.opt||[]).map(w=>[al(w[0]),al(w[1])]);
+ ex.meas=Object.fromEntries(Object.entries(ex.meas).map(([k,v])=>[al(k),v]));
+});
+const STUDY=[['1. المهتزات · Y-0024/001',['e11','e12','e13']],['2. التمرير العالي والمنخفض · Y-0024/001',['e15','e14']],['3. تمرير الحزمة Band pass filter',['e16']],['4. التعديل المطالي AM · Y-0024/002',['e21','e22']],['5. التعديل المطالي مع كبت الحامل DSB',['e23','e24']],['6. التعديل الترددي FM · Y-0024/003',['e31','e32']]];
+const ORDER=STUDY.flatMap(g=>g[1]);
+const MODS={1:'اللوحة 001: المهتزات والمرشحات',2:'اللوحة 002: التعديل المطالي',3:'اللوحة 003: التعديل الترددي'};
+/* exam sheet tasks from their lab notebook: [question, answer, unit] */
+const SHEET={
+ e11:[['الخرج 3.6 مربعات عمودياً على 1V/div. كم المطال؟',3.6,'V'],['التردد المقاس 306.136kHz. كم الدور T؟',3.267,'µs']],
+ e12:[['الخرج 4 مربعات على 5V/div. كم المطال؟',20,'V'],['التردد المقاس 638.696kHz. كم الدور T؟',1.566,'µs']],
+ e13:[['الخرج 3.4 مربعات على 5V/div. كم المطال؟',17,'V'],['المقاس 438.122kHz والاسمي 455kHz. كم نسبة الخطأ؟',3.71,'%']],
+ e14:[['عند 500Hz الخرج 3 مربعات على 0.5V/div، وVᵢ = 1V. كم الربح A؟',1.5,''],['R = 1kΩ وC = 22nF: تردد القطع النظري؟',7.234,'kHz'],['التجريبي 8kHz: كم نسبة الخطأ عن 7.238kHz؟',10.53,'%']],
+ e15:[['عند 4kHz الخرج 0.7V وVᵢ = 1V. كم الربح؟',0.7,''],['التجريبي 6kHz والنظري 7.237kHz. كم نسبة الخطأ؟',17.09,'%']],
+ e16:[['عند 6kHz الخرج 2.2 مربع على 500mV/div. كم V₀؟',1.1,'V'],['f1 = 5kHz وf2 = 9kHz. كم عرض الحزمة؟',4,'kHz']],
+ e21:[['Vmax = 3 وVmin = 1.4. كم نسبة التعديل m؟',36.36,'%'],['Vm = 2V: Vmax = 2.6 وVmin = 1. كم m؟',44.44,'%']],
+ e22:[['fc = 500kHz وfm = 1kHz. ما تردد خرج الفاك؟',1,'kHz'],['RC أكبر من دور الحامل. كم دور حامل 500kHz؟',2,'µs']],
+ e23:[['DSB: Vmax 2 مربع على 200mV/div. كم Vmax؟',400,'mV'],['بعد تدوير P: Vmax = 1.5 وVmin = 0.5. كم m؟',50,'%']],
+ e24:[['fm = 1kHz: ما تردد خرج الفاك؟',1,'kHz'],['fc = 500kHz وfm = 1kHz: كم عرض حزمة DSB؟',2,'kHz']],
+ e31:[['الحامل 20kHz. كم دوره T؟',50,'µs'],['Δf = 5kHz وfm = 2kHz: عرض الحزمة بقاعدة كارسون؟',14,'kHz']],
+ e32:[['fm = 2.5kHz بدخل 200mV: كم مطال الخرج في المقرر؟',1,'V'],['دور إشارة 1.5kHz؟',0.667,'ms']],
+};
+/* plain idea + real-life examples per experiment */
+const REAL={
+ e11:['مثل الأرجوحة: دفعة صغيرة في اللحظة المناسبة كل مرة تبقيها تتأرجح. الملف والمكثف يتبادلان الطاقة ذهاباً وإياباً، والترانزستور يعطي الدفعة من خرجه إلى دخله، فيستمر الاهتزاز دون أن نُدخل أي إشارة.',['المهتز المحلي في أجهزة الراديو، الذي يحدّد المحطة التي تسمعينها.','مولّدات الترددات الراديوية في المرسلات الصغيرة.']],
+ e12:['الفكرة نفسها: أرجوحة ودفعة. الفرق أن نقطة أخذ التغذية الخلفية تأتي من مكثفين C1 وC2 بدل ملفين، وهذا أسهل في الترددات العالية.',['المرسلات الصغيرة مثل مرسل FM الذي يوصل الموبايل بمسجّل السيارة القديم.','أجهزة التحكم اللاسلكي وأقفال السيارات عن بعد.']],
+ e13:['الكريستالة مثل الشوكة الرنانة: إذا اهتزت ترنّ على تردد واحد ثابت لا يتغير مع الحرارة. لذلك نضعها مكان الملف لنحصل على تردد دقيق جداً.',['ساعة اليد: كريستالة كوارتز تهتز 32768 مرة في الثانية، والدارة تعدّها فتعرف الثانية.','ساعة المعالج في الحاسوب والموبايل.','455kHz نفسه هو التردد الوسيط في أجهزة راديو AM.']],
+ e14:['يمرّر الترددات المنخفضة ويمنع العالية، مثل زر Bass: يبقى الصوت الغليظ ويُحذف الحاد. «فعال» لأن فيه مضخم 741 يعوّض الضعف ويكبّر الإشارة 1.5 مرة.',['السمّاعة الكبيرة Subwoofer تأخذ الترددات المنخفضة فقط.','حذف الوشيش الحاد من تسجيل صوتي.','قبل أخذ العينات في الموبايل: نحذف الترددات الأعلى من نصف تردد العيّنات.']],
+ e15:['عكس المنخفض: يمرّر الحاد ويمنع الغليظ.',['السمّاعة الصغيرة Tweeter في مكبرات الصوت تأخذ الحاد فقط.','حذف طنين الكهرباء المنخفض من صوت الميكروفون.']],
+ e16:['نافذة: يمرّر مجالاً واحداً من الترددات ويمنع ما تحته وما فوقه. نصنعه بمرشح منخفض يقصّ الأعلى، ثم عالٍ يقصّ الأدنى.',['الراديو حين يختار محطة واحدة من بين محطات كثيرة.','الإيكولايزر في تطبيقات الموسيقى: كل شريط فيه مرشح حزمة.','خط الهاتف الأرضي يمرّر صوت الكلام تقريباً من 300 إلى 3400Hz.']],
+ e21:['الصوت بطيء لا يسافر بعيداً وحده، فنحمّله على حامل سريع (500kHz). في AM نغيّر ارتفاع الحامل (مطاله) حسب الصوت: الصوت يصير شكل الغلاف.',['إذاعات الموجة المتوسطة AM في السيارة.','لاسلكي الطائرات مع برج المراقبة يستعمل AM.']],
+ e22:['الثنائي يقطع نصف الإشارة، والمكثف يمسك القمم ويتبعها، فيرسم الغلاف. والغلاف هو الصوت نفسه.',['راديو الكريستالة البسيط الذي يعمل بلا بطارية: ثنائي ومكثف وسماعة.','كل مستقبل AM فيه كاشف غلاف.']],
+ e23:['في AM العادي يأكل الحامل ثلثي الطاقة ولا يحمل أي معلومة. في DSB نحذف الحامل ونرسل الحزمتين الجانبيتين فقط، فلا تضيع الطاقة.',['إذاعات FM الستيريو: الفرق بين اليسار واليمين يُرسل DSB بحامل مكبوت عند 38kHz.']],
+ e24:['بما أن الحامل محذوف، يجب على المستقبل أن يولّده بنفسه ويضرب الإشارة به، بالتردد والطور نفسيهما تماماً، مثل راقصين على الإيقاع نفسه. وإلا تشوّه الصوت.',['مستقبل FM الستيريو يعيد بناء حامل 38kHz من نغمة دليلية 19kHz يرسلها المذيع، ليفصل اليسار عن اليمين.']],
+ e31:['هنا لا نغيّر ارتفاع الحامل بل سرعته (تردده) حسب الصوت. والضجيج يغيّر الارتفاع غالباً، فيتأثر FM به أقل، ولهذا صوته أنقى.',['إذاعات FM من 88 إلى 108MHz.','أجهزة اللاسلكي (الووكي توكي).']],
+ e32:['حلقة القفل الطوري تلاحق تردد الإشارة الداخلة وتقفل عليه، مثل سائق يضبط سرعته على سيارة أمامه. الجهد الذي تحتاجه لتلحق التردد هو الصوت المستخرج.',['كل موبايل وراديو رقمي فيه PLL ليضبط نفسه على القناة.','استخراج ساعة التزامن في الاتصالات الرقمية.']],
+};
+/* lesson per experiment, from the lab course: aim, law, steps */
+const LES={
+ e11:['توليد إشارة جيبية بمهتز هارتلي التفرعي: مضخّم FET مع تغذية خلفية موجبة من دارة رنين LC، ومعرفة أثر J1 وقلب الملف على التردد.','f₀ = 1 / (2π√(LA·CA))     LA = L1 + L2',['ركّبي اللوحة Y-0024/001 وصِلي كالشكل 1-1-3، ثم التغذية.','ضعي قلب الملف بعناية بالمفك، وحدّدي الخرج على الراسم: جيبي.','اقصري J1: المطال ثابت، والتردد يتناقص لأن السعة زادت.','اضبطي القلب: كلما دخل القلب الملف تناقص التردد، والمطال ثابت.']],
+ e12:['مهتز كولبتس: الملف LA مع المكثفين C1 وC2 دارة الاهتزاز، ومقدار التغذية الخلفية يتعلق بـ C1 وC2.','C = C1·C2 / (C1 + C2)     f₀ = 1 / (2π√(LA·C))     C2 > C1',['ثبّتي اللوحة Y-0024/001 كالشكل 1.2.2، ثم التغذية.','حدّدي الخرج على الراسم: جيبي.','انتبهي: إخراج القلب من الملف كلياً يوقف الاهتزاز.','اضبطي القلب بالمفك: تتغير قيمة الملف فيتغير التردد.']],
+ e13:['المهتز الكريستالي: كريستالة مكان الملف في مهتز كولبتس، فيثبت التردد على تردد الكريستالة.','f = f(XTAL) = 455 kHz     (الكريستالات من 1kHz إلى 30MHz)',['ضعي اللوحة وتأكدي من التوصيل كالشكل 1.3.3، ثم التغذية.','حدّدي الخرج على الراسم: جيبي.','قيسي التردد: 455kHz، لأنه تردد الكريستالة.']],
+ e14:['قياس الاستجابة الترددية لمرشح تمرير منخفض فعال من الدرجة الثانية بمضخم العمليات 741 غير العاكس.','F = 1/(2π√(R2C1R3C2)) → 1/(2πR2C2) = 7.23 kHz     A = 1 + Rf/R1 = 1.5',['FG01 جيبية 100Hz و1Vpp: لاحظي الخرج، والربح 1.5.','غيّري التردد واملئي الجدول، وVi = 1Vpp ثابت.','تردد القطع من الجدول حيث A = 1 (أي 2/3 من 1.5): 8kHz.','احسبيه نظرياً: 7.23kHz، والفرق 0.77kHz.','ارسمي منحنى الاستجابة. المجال 100Hz إلى 8kHz.','اقصري J1 وJ2: 44nF، والقطع نحو 4kHz.']],
+ e15:['مرشح تمرير عالٍ فعال من الدرجة الثانية: تبدّل مكانا المكثفات والمقاومات عن المنخفض.','F = 1/(2πR2C2) = 7.23 kHz     A = 1.5 في مجال التمرير',['FG01 جيبية 4kHz و1Vpp: الربح 0.5.','املئي الجدول من 4 إلى 30kHz.','تردد القطع حيث Vo = Vi: 6.5kHz.','نظرياً 7.23kHz، والفرق 730Hz.','ارسمي المنحنى. المجال من 6.5kHz صعوداً.','اقصري J1 وJ2: القطع نحو 3.3kHz.']],
+ e16:['مرشح تمرير حزمة: خرج المنخفض إلى دخل العالي، بترددي قطع مختلفين.','f₀ = التردد المركزي (أعظم ربح)     مجال التمرير حيث A ≥ 1',['صِلي اللوحتين كالشكل 1.6.2.','FG01 جيبية 1Vpp، وغيّري التردد حسب الجدول 1.6.3.','احسبي مطال الخرج والربح في كل حالة.','التردد المركزي 5kHz، والمجال من 2.5 إلى 11kHz.']],
+ e21:['التعديل المطالي: يتغير مطال الحامل fc مع إشارة المعلومات fm. الطيف: fc وfc ± fm.','m% = (emax − emin) / (emax + emin) × 100     BW = 2 fm',['لا تغذية: OSC01 وFG01 على التسلسل.','fc من OSC01 بمطال 5Vpp.','fm من FG01: جيبية 1kHz و1Vpp، واضبطي الملف L لأعظم مطال.','زيدي fm إلى 2kHz ولاحظي الغلافين.','زيدي مطال fm ببطء حتى 2Vpp: تزيد نسبة التعديل.','fm 1kHz و1Vpp: emax 1.0 وemin 0.6، فـ m = 25%.','مطال المعلومات صفر: الخرج الحامل وحده.']],
+ e22:['فك التعديل المطالي بالثنائي الكاشف (كاشف الغلاف): الثنائي يقوّم، وC1 وR وC2 مرشح تمرير منخفض، وP يضبط المطال.','1/fc  <  t = RC  <  1/fm',['طبّقي fc = 500kHz و5Vpp، وfm = 1kHz و1Vpp.','اضبطي L لأكبر مطال للإشارة المعدلة.','المقسم للقيمة العظمى، وS1 على on: الخرج مقوّم موجب.','افصلي S1: الخرج إشارة المعلومات.','غيّري تردد fm ومطالها: الخرج يتبع.']],
+ e23:['تعديل DSB بحامل مكبوت بالمتكاملة MC1496 (معدل متوازن). في AM التقليدي يأخذ الحامل نحو 66% من الاستطاعة بلا معلومات.','DSB = fm(t) × fc(t)     MC1496: fc ≈ 500 kHz, 60 mV RMS, كبت 65 dB',['OSC01 بمطال 1Vpp، وFG01 جيبية 1kHz و400mVpp، واضبطي P حتى تظهر DSB.','مطال المعلومات صفر: لا خرج.','600 ثم 800mV: يزيد مطال DSB.','P إلى أقصى اليمين أو اليسار: AM تقليدي.']],
+ e24:['فك DSB بكاشف الضرب MC1496: الخرج من المأخذ 12، وP1 لمطال الإشارة وP2 لمطال الحامل، وC7 C8 P9 مرشح منخفض، وC9 يكبت DC.','متزامن: الحامل نفسه تردداً وطوراً في المرسل والمستقبل',['fc = 500kHz و1Vpp، وfm = 1kHz و1Vpp كما في التجربة 2.3.','اضبطي P1 وP2 حتى تظهر المعلومات نظيفة في الخرج.','كرري بتغيير المطال والتردد.']],
+ e31:['التعديل الترددي بالمهتز المحكوم بالجهد LM566: الحامل مربع 20kHz، وتردده يتغير مع fm. المطال ثابت.','BW = 2(Δf + fm)     ICL8038: F = 0.33/(R·C)',['بلا fm، اضبطي الخرج على 20kHz بالمقسم P.','fm جيبية 1kHz و1Vpp: ارسمي الخرج. الموجب يُنقص التردد (عكسي).','fm 1kHz و2Vpp: يزيد الانحراف.','fm 2kHz و1Vpp: تتغير الترددات أسرع.']],
+ e32:['فك التعديل الترددي بحلقة القفل الطوري LM565: كاشف طور، ثم VCO، ثم مرشح منخفض. الخرج جهد يتغير مع تردد الدخل.','PLL = PD + VCO + LPF     (أو المميّز: مفاضل ثم كاشف AM)',['الوصلة J1: خرج FM للتجربة 1 إلى دخل FM للتجربة 2.','بلا معلومات اضبطي fc = 20kHz بالمقسم، ثم fm 1kHz و20mVpp.','اضبطي VCO الكاشف على 20kHz، وقارني الدخل بالخرج.','fm 1.5 و2 و2.5 و3kHz بدخل 200mV، وسجّلي الخرج.']],
+};
+
+/* ---------------- state ---------------- */
+const KEY='y0024-sim';
+let saved={stars:{},best:{}};
+try{saved=Object.assign(saved,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+let st={view:'home',ex:null,mode:'learn',wires:[],step:0,done:false,ctl:{},t0:0,failed:false};
+const app=document.getElementById('app'),dlg=document.getElementById('dlg');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sel=null,hint=null,J={},hot=null;
+const snap=()=>hot?.snapshot?.(()=>({view:st.view,ex:st.ex,mode:st.mode,wires:st.wires,step:st.step,done:st.done,ctl:st.ctl}));
+
+/* ---------------- geometry ---------------- */
+function buildJacks(ex){
+ J={};
+ for(const [m,,,,js] of SRC)for(const [k,l,kind,px,py,lp] of js){const [x,y]=U(px,py);J[m+'.'+k]={id:m+'.'+k,mod:m,label:l,kind,x,y,lp,sm:1,name:m+' '+l}}
+ for(const [k,l,kind,x,y] of SCOPE.jacks)J['SC.'+k]={id:'SC.'+k,mod:'SC',label:l,kind,x,y,name:'الراسم '+l};
+ if(!ex)return;
+ for(const P of panelsOf(ex.m)){const [bx,by,bw,bh]=P.box;
+  for(const [k,l,kind,fx,fy,lp,nm] of PT[P.t].j)J[P.id+'.'+k]={id:P.id+'.'+k,mod:P.id,num:P.num,label:l,kind,lp,x:bx+fx*bw,y:by+fy*bh,name:`EXPERIMENT ${P.num}: ${nm||l}`};
+ }
+}
+function links(ex){ // internal connections inside each panel of the module
+ const L=[];
+ panelsOf(ex.m).forEach(P=>{const T=PT[P.t],p=P.id,g=T.j.filter(j=>j[2]==='Pg').map(j=>p+'.'+j[0]);for(let i=1;i<g.length;i++)L.push([g[0],g[i]]);(T.link||[]).forEach(([a,b])=>L.push([p+'.'+a,p+'.'+b]))});
+ return L;
+}
+function UF(){const p={};const f=x=>{while(p[x]!==undefined&&p[x]!==x){p[x]=p[p[x]]??p[x];x=p[x]}return x};return{f:x=>(p[x]===undefined&&(p[x]=x),f(x)),u(a,b){a=this.f(a);b=this.f(b);if(a!==b)p[a]=b}}}
+
+/* ---------------- checking ---------------- */
+const SWAPS=[{},{'SC.1':'SC.2','SC.2':'SC.1'},{'FG01.s':'FG02.s','FG01.g':'FG02.g','FG02.s':'FG01.s','FG02.g':'FG01.g'},{'SC.1':'SC.2','SC.2':'SC.1','FG01.s':'FG02.s','FG01.g':'FG02.g','FG02.s':'FG01.s','FG02.g':'FG01.g'}];
+function check(ex,wires){
+ let best=null;
+ for(const sw of SWAPS){
+  const m=id=>sw[id]||id;
+  const S=UF();links(ex).forEach(([a,b])=>S.u(a,b));
+  ex.S.forEach(([a,b])=>S.u(m(a),m(b)));(ex.opt||[]).forEach(([a,b])=>S.u(m(a),m(b)));
+  const U=UF();links(ex).forEach(([a,b])=>U.u(a,b));wires.forEach(([a,b])=>U.u(a,b));
+  const wrong=wires.filter(([a,b])=>S.f(a)!==S.f(b));
+  const miss=ex.S.filter(([a,b])=>U.f(m(a))!==U.f(m(b)));
+  const score=wrong.length*2+miss.length;
+  if(!best||score<best.score)best={score,wrong,miss,sw,m};
+ }
+ return best;
+}
+function whyOf(w){return Array.isArray(w[2])?w[2]:W[w[2]]}
+function needText(ex,pj){const s=ex.S.find(w=>w[1]===pj||w[0]===pj);if(!s)return'';const o=s[0]===pj?s[1]:s[0];return J[o]?J[o].name:''}
+function explain(ex,a,b){
+ const A=J[a],B=J[b],k=[A.kind,B.kind],has=x=>k.includes(x),src=x=>/^(ps[+-]|sig|ttl|bad1|bad2)$/.test(x),gnd=x=>/g$|^Pg$|^psg$|^srcg$|^chg$/.test(x);
+ const nm=`${A.name} مع ${B.name}`;
+ const used=Object.values(ex.use);
+ for(const x of [A,B])if(x.num&&!used.includes(x.num)){const P=panelsOf(ex.m).find(q=>q.num===x.num),T=used.map(n=>panelsOf(ex.m).find(q=>q.num===n)).map(q=>`EXPERIMENT ${q.num} (${q.title})`).join(' و');return `${nm}: هذه لوحة EXPERIMENT ${x.num} (${P.title}). تجربتك على ${T}.`}
+ if((ex.sc==='am'||ex.sc==='amd')&&(a==='OSC01.g'||b==='OSC01.g'))return `${nm}: في لوحة AM يذهب GND الخاص بـ OSC01 إلى المقبس GND تحت Fc، وهو موصول داخل اللوحة بـ Fm، فيصير المهتز والمولّد على التسلسل.`;
+ if(has('tp'))return `${nm}: VCO نقطة قياس لخرج المهتز داخل الفاك، لا نوصل إليها في هذه التجربة.`;
+ if(has('bad1'))return `${nm}: PS01 لا تستعمله تجارب المقرر. التغذية من PS03 (±12V) أو PS02 (±5V).`;
+ if(has('bad2'))return `${nm}: OSC02 (DATA OSCILLATOR) لا نستعمله هنا. الحامل من OSC01 (SINUS)، والمعلومات من FG01 (T/S).`;
+ if(has('ttl'))return `${nm}: SQUARE مخرج الموجة المربعة. الجيبية من T/S، ومفتاح TRI/SIN على SIN.`;
+ if(src(A.kind)&&src(B.kind))return `قِصَر: ${nm}. وصلتِ مخرجين معاً.`;
+ if((src(A.kind)&&gnd(B.kind))||(src(B.kind)&&gnd(A.kind)))return `قِصَر: ${nm}. مخرج موصول بالأرضي مباشرة.`;
+ if((A.kind==='P+'&&B.kind==='P-')||(A.kind==='P-'&&B.kind==='P+'))return `قِصَر: ${nm}.`;
+ for(const [x,y] of [[A,B],[B,A]]){
+  if(x.kind==='P+'||x.kind==='P-'){const n=needText(ex,x.id);return n?`${nm}: هذا المدخل يأخذ ${n}.`:`${nm}: هذا مدخل تغذية.`}
+  if(x.kind==='ch'){const pts=ex.S.concat(ex.opt||[]).filter(w=>w[0]==='SC.1'||w[0]==='SC.2').map(w=>J[w[1]].name);return `${nm}: قناة الراسم توصل إلى نقطة القياس: ${pts.join('، ')}.`}
+  if(x.kind==='sig'){const tg=ex.S.filter(w=>w[0]===x.id).map(w=>J[w[1]].name);return tg.length?`${nm}: ${x.name} مكانه ${tg.join(' و')}.`:`${nm}: ${x.mod} لا يُستعمل في هذه التجربة.`}
+  if(x.kind==='ps+'||x.kind==='ps-'||x.kind==='psg'){const used=ex.S.some(w=>w[0].startsWith(x.mod));if(!used)return `${nm}: هذه التجربة لا تأخذ تغذيتها من ${x.mod}.`}
+ }
+ return `${nm}: هذا السلك ليس في توصيل هذه التجربة.`;
+}
+function progress(ex){
+ const c=check(ex,st.wires),cats={pwr:[0,0],sig:[0,0],scp:[0,0]};
+ ex.S.forEach(w=>{const cat=whyOf(w)[0];cats[cat][1]++;if(!c.miss.includes(w))cats[cat][0]++});
+ return {c,cats};
+}
+
+/* ---------------- drawing ---------------- */
+function wireColor(a,b){
+ const ks=[J[a].kind,J[b].kind];
+ if(ks.some(k=>k==='ps+'||k==='P+'))return'#d62828';
+ if(ks.some(k=>k==='ps-'||k==='P-'))return'#1d4ed8';
+ if(ks.every(k=>/g$|^Pg$|^psg$|^srcg$|^chg$/.test(k)))return'#1a1a1a';
+ if(ks.includes('ch'))return'#0e9f6e';
+ return'#e3a008';
+}
+function path(a,b){
+ const A=J[a],B=J[b],d=Math.hypot(B.x-A.x,B.y-A.y),s=30+d*.18;
+ return `M${A.x},${A.y} C${A.x},${Math.min(A.y+s,1118)} ${B.x},${Math.min(B.y+s,1118)} ${B.x},${B.y}`;
+}
+function jackSvg(j){
+ const c=KIND_COLOR[j.kind]||'#444';
+ const fs=j.sm?' style="font-size:8.5px"':'';
+ const t=j.label&&j.sm?`<text class="lbl" x="${j.x}" y="${j.lp==='b'?j.y+18:j.y-12}" style="font-size:8.5px">${esc(j.label)}</text>`:j.label?(j.lp==='l'?`<text class="lbl" x="${j.x-13}" y="${j.y+4}" style="text-anchor:end">${esc(j.label)}</text>`:j.lp==='r'?`<text class="lbl" x="${j.x+13}" y="${j.y+4}" style="text-anchor:start">${esc(j.label)}</text>`:j.lp==='b'?`<text class="lbl" x="${j.x}" y="${j.y+22}">${esc(j.label)}</text>`:`<text class="lbl" x="${j.x}" y="${j.y-13}">${esc(j.label)}</text>`):'';
+ return `<g class="jk${sel===j.id?' sel':''}${hint&&hint.includes(j.id)?' hint':''}" data-j="${j.id}">
+<circle class="hit" cx="${j.x}" cy="${j.y}" r="14"/><circle class="ring" cx="${j.x}" cy="${j.y}" r="8" fill="#cfcfcf" stroke="${c}"/><circle cx="${j.x}" cy="${j.y}" r="3" fill="#555"/>${t}</g>`;
+}
+function knob(x,y,r=13){return `<circle cx="${x}" cy="${y}" r="${r}" fill="#2a2a2a"/><path d="M${x},${y} L${x},${y-r+3}" stroke="#fff" stroke-width="2.5"/>`}
+function decoSvg(d,x,y,w,h){
+ const X=f=>x+f*w,Y=f=>y+f*h;
+ if(d[0]==='knob')return `<circle cx="${X(d[1])}" cy="${Y(d[2])}" r="15" fill="#1d1d1d"/><circle cx="${X(d[1])+6}" cy="${Y(d[2])+6}" r="5" fill="#fff"/><text class="ttl" x="${X(d[1])+20}" y="${Y(d[2])-10}" style="font-size:9px">${d[3]}</text>`;
+ if(d[0]==='pins')return `<circle cx="${X(d[1])}" cy="${Y(d[2])}" r="5" fill="#666"/><circle cx="${X(d[3])}" cy="${Y(d[4])}" r="5" fill="#666"/><text class="ttl" x="${(X(d[1])+X(d[3]))/2+(d[2]===d[4]?0:12)}" y="${(Y(d[2])+Y(d[4]))/2-(d[2]===d[4]?8:-4)}" text-anchor="middle" style="font-size:10px">${d[5]}</text>`;
+ if(d[0]==='chip')return `<rect x="${X(d[1])-24}" y="${Y(d[2])-13}" width="48" height="26" rx="3" fill="#1d1d1d"/><text x="${X(d[1])}" y="${Y(d[2])+28}" text-anchor="middle" class="ttl" style="font-size:9px">${d[3]}</text>`;
+ if(d[0]==='core')return `<rect x="${X(d[1])-15}" y="${Y(d[2])-15}" width="30" height="30" rx="4" fill="#9a958c"/><circle cx="${X(d[1])}" cy="${Y(d[2])}" r="7" fill="#3a3a3a"/><text class="ttl" x="${X(d[1])}" y="${Y(d[2])-20}" text-anchor="middle" style="font-size:9px">${d[3]}</text>`;
+ if(d[0]==='xtal')return `<rect x="${X(d[1])-12}" y="${Y(d[2])-16}" width="24" height="32" rx="3" fill="#d9d4c7" stroke="#888"/><text class="ttl" x="${X(d[1])}" y="${Y(d[2])+28}" text-anchor="middle" style="font-size:9px">${d[3]}</text>`;
+ if(d[0]==='toggle')return `<circle cx="${X(d[1])}" cy="${Y(d[2])}" r="9" fill="#bbb" stroke="#555"/><path d="M${X(d[1])},${Y(d[2])} l6,-12" stroke="#333" stroke-width="3"/><text class="ttl" x="${X(d[1])}" y="${Y(d[2])-18}" text-anchor="middle" style="font-size:10px">${d[3]}</text>`;
+ return '';
+}
+function benchSvg(ex){
+ let s=`<svg viewBox="0 0 1000 1125" xmlns="http://www.w3.org/2000/svg" id="sv" role="img" aria-label="لوحة التجربة والوحدة الأساسية والراسم">`;
+ s+=`<rect x="8" y="8" width="984" height="604" rx="10" fill="#fbfbf9" stroke="#9a978f" stroke-width="2"/>`;
+ if(ex){const M=MODULES[ex.m],used=Object.values(ex.use),PS=panelsOf(ex.m);
+  s+=`<text x="500" y="36" text-anchor="middle" style="font:900 20px Arial,sans-serif;fill:#111">YILDIRIM</text><text x="980" y="40" text-anchor="end" style="font:800 15px Arial,sans-serif;fill:#111">${M.code}</text>`;
+  M.rows.forEach((r,ri)=>{const P=PS.find(q=>q.row===ri),[x,y,w]=[17,P.box[1]-24,966];s+=`<rect x="${x}" y="${y}" width="${w}" height="24" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="500" y="${y+17}" text-anchor="middle" style="font:700 ${r[0].length>60?11:14}px Arial,sans-serif;fill:#111">${r[0]}</text>`});
+  for(const P of PS){
+   const [x,y,w,h]=P.box,T=PT[P.t],on=st.mode==='learn'&&used.includes(P.num);
+   s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="${on?'#b8456f':'#222'}" stroke-width="${on?4:1.5}"/>`;
+   // supply rails and ground bus, as printed on the board
+   T.j.forEach(([k,l,kind,fx,fy])=>{if(kind==='P+'||kind==='P-')s+=`<path d="M${x+fx*w},${y+fy*h} H${x+w*.8}" stroke="#333" stroke-width="1.2" fill="none"/>`});
+   const gs=T.j.filter(j=>j[2]==='Pg'),by=Math.max(...gs.map(j=>j[4]));
+   if(gs.length){s+=`<path d="M${x+Math.min(...gs.map(j=>j[3]))*w},${y+by*h} H${x+Math.max(...gs.map(j=>j[3]))*w}" stroke="#111" stroke-width="4"/>`;gs.forEach(j=>{if(j[4]<by)s+=`<path d="M${x+j[3]*w},${y+j[4]*h} V${y+by*h}" stroke="#111" stroke-width="4"/>`})}
+   if(P.t==='am')s+=`<path d="M${x+.246*w},${y+.43*h} h${w*.07} V${y+.57*h} H${x+.246*w}" stroke="#333" stroke-width="1.5" fill="none"/>`;
+   if(P.t==='filt')s+=`<path d="M${x+.21*w},${y+.64*h} H${x+.27*w}" stroke="#333" stroke-width="1.5"/>`;
+   s+=P.deco.map(d=>decoSvg(d,x,y,w,h)).join('');
+   const two=P.title.length*8.6+150>w,ws=P.title.split(' ');
+   s+=`<text x="${x+14}" y="${y+h-9}" style="font:700 13px Arial,sans-serif;fill:#111">EXPERIMENT ${P.num}</text>`;
+   s+=two?`<text x="${x+w-14}" y="${y+h-24}" text-anchor="end" style="font:700 12px Arial,sans-serif;fill:#111">${ws.slice(0,-2).join(' ')}</text><text x="${x+w-14}" y="${y+h-9}" text-anchor="end" style="font:700 12px Arial,sans-serif;fill:#111">${ws.slice(-2).join(' ')}</text>`:`<text x="${x+w-14}" y="${y+h-9}" text-anchor="end" style="font:700 13px Arial,sans-serif;fill:#111">${P.title}</text>`;
+  }
+ }else{s+=`<text class="mtl" x="500" y="300" text-anchor="middle">اختاري تجربة لتظهر لوحتها هنا</text>`}
+ // scope
+ const [sx,sy,sw,sh]=SCOPE.box,[cx,cy,cw,ch]=SCOPE.scr;
+ s+=`<g data-m="SC"><rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="12" fill="#d8d8d4" stroke="#8d8d88" stroke-width="2"/>
+<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="6" fill="#0b1410"/><g id="grat"></g><g id="traces"></g>
+<text class="ttl" x="${cx}" y="${cy+ch+22}">GW INSTEK · SCOPE</text>${knob(cx+30,cy+ch+60,12)}${knob(cx+95,cy+ch+60,12)}${knob(cx+160,cy+ch+60,12)}<text class="ttl" x="${cx}" y="${cy+ch+100}" style="font-size:10px">VOLTS/DIV · TIME/DIV</text></g>`;
+ // main unit, as in the photo
+ const R=(a,b,c,d)=>{const [x1,y1]=U(a,b),[x2,y2]=U(c,d);return [x1,y1,x2-x1,y2-y1]},T=(t,px,py,sz=9,an='middle',wt=700)=>{const [x,y]=U(px,py);return `<text x="${x}" y="${y}" text-anchor="${an}" style="font:${wt} ${sz}px Arial,sans-serif;fill:#111">${t}</text>`};
+ const kn=(px,py,r=13)=>{const [x,y]=U(px,py);return `<circle cx="${x}" cy="${y}" r="${r}" fill="#1d1d1d"/><circle cx="${x+r*.45}" cy="${y+r*.45}" r="${r*.32}" fill="#fff"/>`};
+ const led=(px,py)=>{const [x,y]=U(px,py);return `<circle cx="${x}" cy="${y}" r="5" fill="#ff4d4d"/>`};
+ const tg=(px,py)=>{const [x,y]=U(px,py);return `<rect x="${x-5}" y="${y-9}" width="10" height="18" rx="3" fill="#333"/>`};
+ {const [x,y,w,h]=R(80,100,1005,700);s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f6f6f3" stroke="#222" stroke-width="2"/>`}
+ s+=T('YILDIRIM',490,150,18,'middle',900)+T('ELEKTRONIK',490,172,10,'middle',800)+T('COMMUNICATION TRAINING SET',820,150,11)+T('Y-0024',820,172,11);
+ for(const [m,b,t,sub] of SRC){const [x,y,w,h]=R(...b);s+=`<g data-m="${m}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#222" stroke-width="1.5"/>`;
+  if(m==='PS01')s+=T('PS01',218,140,12)+T('ADJUSTABLE POWER SUPPLY',218,160,8)+`<rect x="${U(117,183)[0]}" y="${U(117,183)[1]}" width="${(318-117)*.8216}" height="${(272-183)*.82}" fill="#111"/>`+T('VOLT',300,285,7)+T('VOLTAGE',180,292,8)+kn(135,325)+kn(218,325)+T('FINE',135,372,7)+T('COARSE',218,372,7)+T('0-18V',305,372,8)+T('OUTPUT',305,386,8);
+  else if(m==='PS02'||m==='PS03'){const cx2=(b[0]+b[2])/2;s+=T(m,cx2,415,12)+T('SYMMETRIC',cx2,433,7.5)+T('POWER SUPPLY',cx2,447,7.5)+led(m==='PS02'?115:253,488)+led(m==='PS02'?180:320,488)}
+  else if(m.startsWith('OSC')){const oy=b[1];s+=T(m,473,oy+30,12)+T(sub.split(' ')[0],473,oy+48,7.5)+T('OSCILLATOR',473,oy+62,7.5)+T('POWER',400,oy+125,7)+led(400,oy+138)+tg(400,oy+187)+T('ON/OFF',400,oy+215,7)+kn(467,oy+183)+T(m==='OSC02'?'DUTY-CYCLE':'AMPLITUDE',467,oy+218,6.5)+T(m==='OSC02'?'100Hz':'500KHz',545,oy+140,8)+T('OUTPUT',546,oy+240,8)}
+  else{const oy=b[1];s+=T(m,635,oy+32,12,'middle',800)+T('FUNCTION GENERATOR',800,oy+24,8)+T('POWER',635,oy+125,7)+led(635,oy+138)+tg(635,oy+187)+T('ON/OFF',635,oy+215,7)+T('FREQUENCY',720,oy+57,6.5)+T('SQUARE AMP.',793,oy+50,6.5)+T('TRI/SIN AMP.',865,oy+50,6.5)+kn(720,oy+85)+kn(793,oy+85)+kn(865,oy+85)+`<circle cx="${U(723,oy+183)[0]}" cy="${U(723,oy+183)[1]}" r="18" fill="#222"/>`+['X1','X10','X100','X1K','X10K'].map((r,i)=>T(r,790,oy+168+i*18,6.5,'start')).join('')+T('0-100KHz',945,oy+62,8)+T('TRI',912,oy+110,6.5)+T('SIN',972,oy+110,6.5)+tg(945,oy+88)+T('OUTPUT',945,oy+240,8)}
+  s+=`</g>`}
+ {const [x,y,w,h]=R(80,570,355,700);s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#222" stroke-width="1.5"/>`+T('220V AC',165,590,8)+`<rect x="${U(100,600)[0]}" y="${U(100,600)[1]}" width="90" height="70" rx="8" fill="#151515"/>`+T('ON',320,690,8)}
+ // wires (under jacks)
+ s+=`<g id="wires">${st.wires.map((w,i)=>`<path class="wire${st.bad&&st.bad.some(b=>b[0]===w[0]&&b[1]===w[1])?' bad':''}" data-w="${i}" d="${path(w[0],w[1])}" stroke="${wireColor(w[0],w[1])}" stroke-width="5" opacity=".92"/>`).join('')}</g>`;
+ s+=Object.values(J).map(jackSvg).join('');
+ s+=`<path id="drag" d="" stroke="#e0457b" stroke-width="5" fill="none" stroke-dasharray="8 6" pointer-events="none"/></svg>`;
+ return s;
+}
+
+/* ---------------- oscilloscope ---------------- */
+const TB={
+ lpf:{F:[100,500,1000,3000,5000,6000,7000,8000,8500,9000,10000,11000,12000,13000],V:[1.5,1.5,1.5,1.5,1.5,1.4,1.25,1.0,.9,.8,.7,.6,.5,.5],u:'Hz'},
+ hpf:{F:[4,5,6.5,7,8,9,10,12,14,16,18,20,25,30],V:[.5,.7,1.0,1.15,1.25,1.35,1.45,1.5,1.5,1.5,1.5,1.5,1.5,1.5],u:'kHz'},
+ bpf:{F:[1,1.5,2,2.5,3,3.5,4,4.5,5,6,7,8,9,10,11,12,13,14,15,16],V:[.22,.5,.75,1.0,1.5,1.7,1.85,2.0,2.0,1.9,1.7,1.5,1.4,1.2,1.0,.9,.7,.6,.55,.5],u:'kHz'},
+};
+const CTL={
+ osc:[['core','قلب الملف (بالمفك)','range',0,100,50],['j1','الوصلة J1','toggle']],
+ xtal:[],
+ lpf:[['fi','تردد FG01','table']],hpf:[['fi','تردد FG01','table']],bpf:[['fi','تردد FG01','table']],
+ am:[['va','مطال fm (Vpp)','range',0,20,10,.1],['ff','تردد fm','seg',['1kHz','2kHz']]],
+ amd:[['s1','المفتاح S1','seg',['on','off']]],
+ dsb:[['vd','مطال fm','seg',['0','400mV','600mV','800mV']],['bal','المقسم P','range',0,100,50]],
+ dsbd:[['pp','ضبط P1 وP2','range',0,100,20]],
+ fm:[['vf','مطال fm','seg',['0','1Vpp','2Vpp']],['ff','تردد fm','seg',['1kHz','2kHz']]],
+ fmd:[['fd','تردد fm (دخل 200mV)','seg',['1.5kHz','2kHz','2.5kHz','3kHz']]],
+};
+function ctlDefault(sc){const o={};(CTL[sc]||[]).forEach(c=>{if(c[2]==='range')o[c[0]]=c[5];else if(c[2]==='toggle')o[c[0]]=false;else if(c[2]==='seg')o[c[0]]=c[0]==='vd'?1:(c[0]==='vf'?1:0);else o[c[0]]=0});if(sc==='dsbd')o.pp=20;return o}
+function model(sc,c){
+ // returns {in:fn(x), out:fn(x), read:string}; values in screen divisions, x in [0,1]
+ const S=Math.sin,P=2*Math.PI;
+ if(sc==='osc'){const cyc=3+(c.core/100)*4*(c.j1?.7:1),k=c.j1?.7:1;return{out:x=>1.6*S(P*cyc*x),read:`CH: sine  Vpp ثابت   ${st.ex==='e11'?'دفتركم: 306.136kHz، 3.6 × 1 = 3.6V':'دفتركم: 638.696kHz، 4 × 5 = 20V'}\nالقلب ${c.core}%  ${c.j1?'J1 مقصورة: السعة أكبر':'J1 مفتوحة'}\nالتردد ${c.core>50?'أعلى':'أقل'} كلما خرج القلب، وأقل مع J1`}}
+ if(sc==='xtal')return{out:x=>1.5*S(P*6*x),read:'CH: sine   f = 455 kHz (الاسمي)\nدفتركم: 438.122 kHz، 3.4 × 5 = 17V'};
+ if(TB[sc]){const t=TB[sc],i=c.fi||0,v=t.V[i];return{in:x=>1*S(P*3*x),out:x=>v*S(P*3*x+(sc==='hpf'?.4:sc==='lpf'?-.4:0)),read:`F = ${t.F[i]} ${t.u}\nVi = 1 Vpp   Vo = ${v} Vpp\nA = Vo/Vi = ${v}`,tab:sc}}
+ if(sc==='am'){const va=c.va/10,m=Math.min(1,.25*va),N=c.ff?4:2;return{in:x=>.8*va*S(P*N*x),out:x=>1.6*(1+m*S(P*N*x))*S(P*44*x),read:`fc = 500 kHz   fm = ${c.ff?2:1} kHz  ${va.toFixed(1)} Vpp\nemax = ${(.8*(1+m)).toFixed(2)}  emin = ${(.8*(1-m)).toFixed(2)}\nm = (emax−emin)/(emax+emin) = ${Math.round(m*100)}%`}}
+ if(sc==='amd'){const am=x=>1.4*(1+.45*S(P*2*x))*S(P*44*x);return{in:am,out:c.s1===0?x=>Math.max(0,am(x)):x=>1.2*S(P*2*x-.5),read:c.s1===0?'S1 on: الخرج مقوّم (القسم الموجب فقط)':'S1 off: الخرج إشارة المعلومات fm'}}
+ if(sc==='dsb'){const a=[0,1,1.5,2][c.vd],b=(c.bal-50)/50;return{in:x=>.7*a*S(P*2*x),out:x=>.8*(a*S(P*2*x)+1.6*b*(Math.abs(b)>.08?1:0))*S(P*44*x),read:`fm = ${['0','400','600','800'][c.vd]} mV   fc = 500 kHz\n${a===0&&Math.abs(b)<=.08?'لا خرج: لا معلومات والحامل مكبوت':Math.abs(b)>.08?'P بعيد عن المنتصف: AM تقليدي (الحامل ظهر)':'DSB: الحامل مكبوت، والغلافان يتقاطعان'}`}}
+ if(sc==='dsbd'){const q=1-Math.abs(c.pp-50)/50;return{in:x=>1.4*S(P*2*x)*S(P*44*x),out:x=>1.3*q*S(P*2*x)+(1-q)*.9*S(P*44*x)*S(P*2*x+1),read:q>.85?'P1 وP2 مضبوطان: الخرج إشارة المعلومات نظيفة':'الخرج مشوّه: اضبطي P1 وP2 حتى تنظف الإشارة'}}
+ if(sc==='fm'){const b=[0,.22,.4][c.vf],N=c.ff?2:1;return{in:x=>.8*[0,1,2][c.vf]*S(P*N*x),out:x=>{const ph=20*x+20*b/(P*N)*(Math.cos(P*N*x)-1);return S(P*ph)>=0?1.3:-1.3},read:`fc = 20 kHz (مربعة)   fm = ${N} kHz\n${c.vf===0?'بلا معلومات: تردد ثابت 20 kHz':'النصف الموجب لـ fm: التردد يقل\nالنصف السالب: التردد يزيد (LM566 عكسي)'}`}}
+ if(sc==='fmd'){const N=[1.5,2,2.5,3][c.fd],o=[2,2,1,.5][c.fd];return{in:x=>.5*S(P*N*x),out:x=>.8*o*S(P*N*x-.6),read:`Vin = 200 mV   fm = ${N} kHz\nVout = ${o} V (من جدول المقرر)`}}
+ return{read:''};
+}
+let raf=0,ph=0;
+function drawScope(){
+ const g=document.getElementById('traces'),gr=document.getElementById('grat');if(!g)return;
+ const [x0,y0,w,h]=SCOPE.scr;
+ let q='';for(let i=1;i<10;i++)q+=`<path d="M${x0+i*w/10},${y0} V${y0+h}" stroke="#1d3a2e" stroke-width="1"/>`;for(let i=1;i<8;i++)q+=`<path d="M${x0},${y0+i*h/8} H${x0+w}" stroke="#1d3a2e" stroke-width="1"/>`;gr.innerHTML=q;
+ const ex=EX.find(e=>e.id===st.ex);
+ if(!ex||!st.done){g.innerHTML=`<path d="M${x0},${y0+h*.3} H${x0+w}" stroke="#ffe14d" stroke-width="1.5" opacity=".5"/><path d="M${x0},${y0+h*.72} H${x0+w}" stroke="#4dd6ff" stroke-width="1.5" opacity=".5"/>`;return}
+ const md=model(ex.sc,st.ctl),c=st.chMap||{};
+ const line=(fn,cy,col)=>{let d='';const n=440;for(let i=0;i<=n;i++){const xx=i/n,v=fn((xx+ph)%1);d+=(i?'L':'M')+(x0+xx*w).toFixed(1)+','+(cy-v*h/8*.9).toFixed(1)}return `<path d="${d}" stroke="${col}" stroke-width="1.6" fill="none"/>`};
+ let out='';
+ const f1=c['1']&&md[c['1']],f2=c['2']&&md[c['2']];
+ out+=f1?line(f1,y0+h*(f2?.3:.5),'#ffe14d'):'';
+ out+=f2?line(f2,y0+h*(f1?.72:.5),'#4dd6ff'):'';
+ out+=`<text x="${x0+6}" y="${y0+h-6}" style="font:700 10px Consolas;fill:#ffe14d">${f1?'CH1':''}</text><text x="${x0+44}" y="${y0+h-6}" style="font:700 10px Consolas;fill:#4dd6ff">${f2?'CH2':''}</text>`;
+ g.innerHTML=out;
+}
+function loop(){ph=(ph+.0015)%1;drawScope();raf=requestAnimationFrame(loop)}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- views ---------------- */
+function stars(id){const n=saved.stars[id]||0;return `<span class="stars" aria-label="${n} من 3">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`}
+function home(){
+ cancelAnimationFrame(raf);
+ st.view='home';document.getElementById('homeBtn').hidden=true;document.getElementById('ttl').textContent='محاكي لوحة الاتصالات Y-0024';
+ const next=ORDER.map(i=>EX.find(e=>e.id===i)).sort((a,b)=>(saved.stars[a.id]||0)-(saved.stars[b.id]||0))[0];
+ app.innerHTML=`<div class="hero">
+<div class="rule"><h2>قبل أي سلك: ثلاثة أسئلة</h2>
+<ol><li><b>من يغذّي؟</b> أي وحدة تغذية، وأي جهود.</li><li><b>من يعطي الإشارة؟</b> مولّد، أو حامل، أو لا أحد.</li><li><b>أين أنظر؟</b> CH1 على الدخل، وCH2 على الخرج، وGND إلى الأرضي.</li></ol>
+<p>ثم قاعدة الأرضي: <b>كل جهاز تستعملينه، أرضيه إلى أرضي اللوحة.</b> أرضي التغذية مستقل عن أرضي المولّدات.</p>
+<div class="col"><span><i style="background:#d62828"></i>موجب</span><span><i style="background:#1d4ed8"></i>سالب</span><span><i style="background:#1a1a1a"></i>أرضي</span><span><i style="background:#e3a008"></i>إشارة</span><span><i style="background:#0e9f6e"></i>الراسم</span></div>
+<div class="row" style="margin-top:12px"><button class="btn main" id="exam">امتحان تجريبي</button><button class="btn" id="goNext">ابدئي بالمقترحة: ${next.n} ${esc(next.t)}</button><button class="btn" id="rand">تحدٍّ عشوائي من الذاكرة</button><button class="btn" id="tour">اعرفي الجهاز</button></div></div>
+<div class="rule"><h2>الجواب في خمس عائلات</h2>
+<table class="fam"><tr><th>التجارب</th><th>التغذية</th><th>الإشارة</th></tr>
+<tr><td>المهتزات <bdi class="n">1.1–1.3</bdi></td><td>من <bdi>PS03</bdi>: <bdi>+12V</bdi> والأرضي</td><td>لا شيء، تولّد بنفسها</td></tr>
+<tr><td>المرشحات <bdi class="n">1.4–1.6</bdi></td><td>من <bdi>PS03</bdi>: <bdi>±12V</bdi> (المضخم <bdi>741</bdi>)</td><td><bdi>FG01</bdi> إلى <bdi>FG</bdi></td></tr>
+<tr><td><bdi>AM</bdi> وفكّه <bdi class="n">2.1–2.2</bdi></td><td>لا تغذية (عناصر غير فعالة)</td><td><bdi>OSC01</bdi> إلى <bdi>Fc</bdi>، و<bdi>FG01</bdi> إلى <bdi>Fm</bdi></td></tr>
+<tr><td><bdi>DSB</bdi> وفكّه <bdi class="n">2.3–2.4</bdi></td><td>من <bdi>PS03</bdi>: <bdi>±12V</bdi> (<bdi>MC1496</bdi>)</td><td><bdi>OSC01</bdi> إلى <bdi>Fc</bdi> (وFc الفاك)، و<bdi>FG01</bdi> إلى <bdi>Fm</bdi></td></tr>
+<tr><td><bdi>FM</bdi> وفكّه <bdi class="n">3.1–3.2</bdi></td><td>من <bdi>PS02</bdi>: <bdi>±5V</bdi></td><td><bdi>FG01</bdi> إلى <bdi>Fm</bdi> فقط، والحامل من <bdi>VCO</bdi></td></tr></table></div></div>
+<div class="mods">${STUDY.map(([g,ids])=>`<section class="mod"><h3>${g}</h3><div class="cards">${ids.map(i=>EX.find(e=>e.id===i)).map(e=>`<button class="card" data-ex="${e.id}"><b>${e.n} ${esc(e.t)}</b><small>${esc(e.en)}</small>${stars(e.id)}</button>`).join('')}</div></section>`).join('')}</div>
+${(saved.exams||[]).length?`<div class="rule" style="margin-top:16px"><h2>آخر امتحاناتك</h2><div class="bars">${saved.exams.slice(-6).map(x=>`<div class="bar"><span>${esc(x.d)}</span><span><i style="width:${x.s}%"></i></span><b>${x.s}</b></div>`).join('')}</div></div>`:''}
+<p class="sub" style="margin-top:14px">النجوم: كل نجمة توصيل صحيح من الذاكرة، بلا تلميح. ثلاث نجوم = أتقنتِها. المحاكي يقترح عليك دائماً التجربة الأقل نجوماً.</p>`;
+ app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>open(b.dataset.ex,(saved.stars[b.dataset.ex]||0)?'practice':'learn'));
+ document.getElementById('goNext').onclick=()=>open(next.id,(saved.stars[next.id]||0)?'memory':'learn');
+ document.getElementById('rand').onclick=()=>{const pool=EX.filter(e=>(saved.stars[e.id]||0)<3);const e=(pool.length?pool:EX)[Math.floor(Math.random()*(pool.length||EX.length))];open(e.id,'memory')};
+ document.getElementById('exam').onclick=examIntro;
+ document.getElementById('tour').onclick=()=>{st.ex=null;st.view='tour';lab()};
+ snap();
+}
+function open(id,mode){st={view:'lab',ex:id,mode,wires:[],step:0,done:false,ctl:{},t0:Date.now(),failed:false};sel=null;hint=null;lab()}
+function lab(){
+ const ex=EX.find(e=>e.id===st.ex);buildJacks(ex);st.wires=st.wires.filter(([a,b])=>J[a]&&J[b]);
+ document.getElementById('homeBtn').hidden=false;
+ document.getElementById('ttl').textContent=ex?`${ex.n} ${ex.t}`:'اعرفي الجهاز';
+ if(ex&&!Object.keys(st.ctl).length)st.ctl=ctlDefault(ex.sc);
+ if(ex&&st.mode==='learn')st.wires=ex.S.slice(0,st.step).map(w=>[w[0],w[1]]);
+ app.innerHTML=`<div class="lab"><div class="bench" id="bench">${benchSvg(ex)}</div><div class="side" id="side"></div></div>`;
+ bindBench();side();cancelAnimationFrame(raf);
+ if(st.done&&!still)loop();else drawScope();
+ snap();
+}
+function side(){
+ const ex=EX.find(e=>e.id===st.ex),el=document.getElementById('side');
+ if(!ex){el.innerHTML=`<div class="box"><h2>اعرفي الجهاز</h2><p class="sub">المسي أي وحدة في الصورة (PS01، PS03، OSC01، FG01، الراسم...) لتعرفي ما هي ومتى تستعملينها.</p><div id="info" class="msg info">الوحدة الأساسية تحت، ولوحة التجربة فوق، والراسم على اليمين.</div><p class="sub">تنبيه من المقرر: عند الاستعمال الخاطئ يُفصل الخرج وينطفئ LED. افصلي المفتاح الرئيسي، وانتظري 5 ثوانٍ، ثم شغّلي من جديد.</p></div>`;return}
+ const tabs=`<div class="tabs" role="group" aria-label="الوضع">${[['learn','تعلّمي'],['practice','وصّلي'],['memory','من الذاكرة']].map(([k,l])=>`<button data-mode="${k}" aria-pressed="${st.mode===k}">${l}</button>`).join('')}</div>`;
+ if(st.mode==='exam'){el.innerHTML=examSide(ex);bindExam(ex);return}
+ const onB=Object.values(ex.use).map(n=>panelsOf(ex.m).find(q=>q.num===n)).map(q=>`EXPERIMENT ${q.num} · ${q.title}`).join(' + ');
+ let h=`<div class="box"><h2>${ex.n} ${esc(ex.t)}</h2><div class="sub" dir="ltr" style="text-align:right">${MODULES[ex.m].code} · ${esc(onB)}</div>${tabs}</div>`;
+ if(st.done){h+=resultHtml(ex)}
+ else if(st.mode==='learn'){
+  const n=ex.S.length,i=st.step,cur=i>0?ex.S[i-1]:null,L=LES[ex.id];
+  h+=`<details class="box lesson"${i===0?' open':''}><summary><b style="font-size:19px">الدرس: ما التجربة؟</b></summary><h3>الفكرة ببساطة</h3><p style="margin:4px 0">${esc(REAL[ex.id][0])}</p><h3>من الواقع</h3><ul style="margin:4px 0;padding-inline-start:22px">${REAL[ex.id][1].map(t=>`<li>${esc(t)}</li>`).join('')}</ul><h3>في المقرر</h3><p style="margin:4px 0">${esc(L[0])}</p><div class="law">${esc(L[1])}</div><h3>خطوات المقرر</h3><ol>${L[2].map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details>`;
+  h+=`<div class="box"><div class="tb"><b>السلك ${i} من ${n}</b><span class="sub">${['','التغذية','الإشارة','الراسم'][['','pwr','sig','scp'].indexOf(cur?whyOf(cur)[0]:'')]||''}</span></div>
+<div class="msg info" style="margin-top:8px">${cur?`<b>${esc(J[cur[0]].name)} ← ${esc(J[cur[1]].name)}</b><br>${esc(whyOf(cur)[1])}`:'سأرسم الأسلاك واحداً واحداً، وأقول لك لماذا. أجيبي في رأسك عن الأسئلة الثلاثة قبل كل خطوة.'}</div>
+<div class="row" style="margin-top:10px"><button class="btn" id="prev" ${i?'':'disabled'}>السابق</button><button class="btn main" id="nxt">${i<n?'السلك التالي':'الآن وحدك'}</button></div></div>
+<div class="box"><b>الخلاصة</b><ul class="qs">${ex.k.map((t,j)=>`<li><span class="tick on">${j+1}</span><span>${['<b>التغذية:</b> ','<b>الإشارة:</b> ','<b>الراسم:</b> '][j]}${esc(t)}</span></li>`).join('')}</ul></div>`;
+ }else{
+  const {c,cats}=progress(ex),mem=st.mode==='memory';
+  h+=`<div class="box">${mem?`<div class="tb"><b>من الذاكرة: بلا تلميحات</b><span class="big" id="clock">0:00</span></div>`:`<b>الأسئلة الثلاثة</b><ul class="qs">${[['pwr','من يغذّي؟'],['sig','من يعطي الإشارة؟'],['scp','أين أنظر؟']].map(([k,l])=>`<li><span class="tick ${cats[k][0]===cats[k][1]?'on':''}">${cats[k][0]===cats[k][1]?'✓':''}</span><span>${l} <span class="sub">${cats[k][0]} من ${cats[k][1]} أسلاك</span></span></li>`).join('')}</ul>`}
+<p class="sub" style="margin:6px 0">المسي مقبساً ثم مقبساً آخر (أو اسحبي بينهما). المسي سلكاً لتحذفيه.</p>
+<div class="row"><button class="btn main" id="chk">تحقّقي</button>${mem?'':'<button class="btn" id="hnt">تلميح</button>'}<button class="btn" id="undo" ${st.wires.length?'':'disabled'}>تراجعي</button><button class="btn" id="clr" ${st.wires.length?'':'disabled'}>امسحي</button>${mem&&st.failed?'<button class="btn" id="show">شاهدي الحل</button>':''}</div>
+<div id="out" style="margin-top:10px"></div></div>`;
+ }
+ el.innerHTML=h;
+ el.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.mode;st.wires=[];st.step=0;st.done=false;st.bad=null;st.failed=false;st.t0=Date.now();hint=null;sel=null;cancelAnimationFrame(raf);lab()});
+ const $=i=>document.getElementById(i);
+ if($('prev'))$('prev').onclick=()=>{st.step--;lab()};
+ if($('nxt'))$('nxt').onclick=()=>{if(st.step<ex.S.length){st.step++;lab()}else{st.mode='practice';st.wires=[];st.step=0;lab()}};
+ if($('chk'))$('chk').onclick=doCheck;
+ if($('hnt'))$('hnt').onclick=()=>{const {c}=progress(ex);if(c.wrong.length){hint=[c.wrong[0][0],c.wrong[0][1]];redraw();$('out').innerHTML=`<div class="msg bad">السلك الوامض خطأ: ${esc(explain(ex,c.wrong[0][0],c.wrong[0][1]))}</div>`;return}const w=c.miss[0];if(!w){$('out').innerHTML='<div class="msg info">كل الأسلاك في مكانها. اضغطي «تحقّقي».</div>';return}hint=[c.m(w[0]),c.m(w[1])];redraw();$('out').innerHTML=`<div class="msg info">المقبسان الوامضان: ${esc(J[hint[0]].name)} ← ${esc(J[hint[1]].name)}.<br>${esc(whyOf(w)[1])}</div>`};
+ if($('undo'))$('undo').onclick=()=>{st.wires.pop();st.bad=null;hint=null;lab()};
+ if($('clr'))$('clr').onclick=()=>{st.wires=[];st.bad=null;hint=null;lab()};
+ if($('show'))$('show').onclick=()=>{st.mode='learn';st.step=ex.S.length;st.failed=false;lab()};
+ if($('again'))$('again').onclick=()=>{st.done=false;st.wires=[];st.mode='memory';st.t0=Date.now();st.failed=false;cancelAnimationFrame(raf);lab()};
+ if($('nextEx'))$('nextEx').onclick=()=>{const i=ORDER.indexOf(ex.id),e=EX.find(x=>x.id===ORDER[(i+1)%ORDER.length]);open(e.id,(saved.stars[e.id]||0)?'memory':'learn')};
+ bindCtl(ex);
+}
+function resultHtml(ex){
+ const md=model(ex.sc,st.ctl),cs=CTL[ex.sc]||[];
+ let tab='';if(md.tab){const t=TB[md.tab];tab=`<div style="overflow-x:auto;margin-top:8px"><table class="tablemini"><tr><th>F (${t.u})</th>${t.F.map((f,i)=>`<td class="${i===st.ctl.fi?'cur':''}">${f}</td>`).join('')}</tr><tr><th>A</th>${t.V.map((v,i)=>`<td class="${i===st.ctl.fi?'cur':''}">${v}</td>`).join('')}</tr></table></div><p class="sub">جدول المقرر. حرّكي التردد وارسمي المنحنى A مقابل F في دفترك.</p>`}
+ return `<div class="box"><div class="msg ok">${st.gotStar?'التوصيل صحيح من الذاكرة: نجمة جديدة.':'التوصيل صحيح. شغّلي التغذية، والراسم يعمل.'}${st.time?` الوقت ${st.time}.`:''}</div>
+<div class="ctl">${cs.map(c=>ctlHtml(c)).join('')}</div>
+<div class="read" style="margin-top:8px" id="read">${esc(md.read)}</div>${tab}</div>
+<details class="box lesson"><summary><b style="font-size:18px">الفكرة ومن الواقع</b></summary><p style="margin:6px 0">${esc(REAL[ex.id][0])}</p><ul style="margin:4px 0;padding-inline-start:22px">${REAL[ex.id][1].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>
+<div class="box"><b>أسئلة المخبر</b><p class="sub" style="margin:2px 0 4px">أجيبي بصوت عالٍ أولاً، ثم افتحي الجواب.</p>${ex.q.map(([q,a])=>`<details class="qa"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+<div class="row" style="margin-top:10px"><button class="btn" id="again">أعيديها من الذاكرة</button><button class="btn main" id="nextEx">التجربة التالية</button></div></div>`;
+}
+function ctlHtml(c){
+ const [k,l,type]=c,v=st.ctl[k];
+ if(type==='range')return `<label>${l}<input type="range" id="c_${k}" min="${c[3]}" max="${c[4]}" value="${v}"></label>`;
+ if(type==='toggle')return `<div><b style="font-size:15px">${l}</b><div class="seg"><button data-c="${k}" data-v="0" aria-pressed="${!v}">مفتوحة</button><button data-c="${k}" data-v="1" aria-pressed="${!!v}">مقصورة</button></div></div>`;
+ if(type==='seg')return `<div><b style="font-size:15px">${l}</b><div class="seg">${c[3].map((o,i)=>`<button data-c="${k}" data-v="${i}" aria-pressed="${v===i}">${o}</button>`).join('')}</div></div>`;
+ if(type==='table'){const t=TB[st.ex==='e14'?'lpf':st.ex==='e15'?'hpf':'bpf'];return `<label>${l}: <span dir="ltr" id="lv_fi">${t.F[v]} ${t.u}</span><input type="range" id="c_${k}" min="0" max="${t.F.length-1}" value="${v}"></label>`}
+ return'';
+}
+function bindCtl(ex){
+ document.querySelectorAll('input[id^=c_]').forEach(inp=>inp.oninput=()=>{st.ctl[inp.id.slice(2)]=+inp.value;refreshResult(ex)});
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c,v=+b.dataset.v;st.ctl[k]=CTL[ex.sc].find(c=>c[0]===k)[2]==='toggle'?!!v:v;side();if(still)drawScope();snap()});
+}
+function refreshResult(ex){
+ const r=document.getElementById('read');if(r)r.textContent=model(ex.sc,st.ctl).read;
+ if(TB[ex.sc]){const t=TB[ex.sc],i=st.ctl.fi;const v=document.getElementById('lv_fi');if(v)v.textContent=t.F[i]+' '+t.u;document.querySelectorAll('.tablemini tr').forEach(tr=>[...tr.querySelectorAll('td')].forEach((td,j)=>td.classList.toggle('cur',j===i)))}
+ if(still)drawScope();snap();
+}
+function doCheck(){
+ const ex=EX.find(e=>e.id===st.ex),c=check(ex,st.wires),out=document.getElementById('out');
+ hint=null;st.bad=c.wrong;
+ if(st.mode==='exam')return examCheck(ex,c);
+ if(!c.wrong.length&&!c.miss.length){
+  st.done=true;st.bad=null;
+  const ch={};for(const n of ['1','2']){const U=UF();links(ex).forEach(([a,b])=>U.u(a,b));st.wires.forEach(([a,b])=>U.u(a,b));for(const [p,role] of Object.entries(ex.meas))if(U.f('SC.'+n)===U.f(p))ch[n]=role}
+  st.chMap=ch;
+  st.gotStar=false;st.time='';
+  if(st.mode==='memory'){const s=Math.round((Date.now()-st.t0)/1000);st.time=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(!st.failed){saved.stars[ex.id]=Math.min(3,(saved.stars[ex.id]||0)+1);st.gotStar=true}if(!saved.best[ex.id]||s<saved.best[ex.id])saved.best[ex.id]=s;store()}
+  lab();return;
+ }
+ if(st.mode==='memory')st.failed=true;
+ const items=[...c.wrong.map(([a,b])=>explain(ex,a,b)),...(st.mode==='memory'?[]:c.miss.map(w=>'ينقص: '+J[c.m(w[0])].name+' ← '+J[c.m(w[1])].name))];
+ redraw();
+ out.innerHTML=`<div class="msg bad"><b>${c.wrong.length?`${c.wrong.length} سلك خطأ (متقطع في الصورة)`:''}${c.wrong.length&&c.miss.length?' و':''}${c.miss.length?`${c.miss.length} سلك ناقص`:''}</b><ul>${items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${st.mode==='memory'?'<span class="sub">في وضع الذاكرة لا أقول ما الناقص. فكّري بالأسئلة الثلاثة.</span>':''}</div>`;
+ if(st.mode==='memory'&&!document.getElementById('show')){const b=document.createElement('button');b.className='btn';b.id='show';b.textContent='شاهدي الحل';b.onclick=()=>{st.mode='learn';st.step=ex.S.length;st.failed=false;lab()};document.querySelector('#side .row').appendChild(b)}
+}
+/* ---------------- exam system ---------------- */
+function examIntro(){
+ st.view='home';document.getElementById('homeBtn').hidden=false;document.getElementById('ttl').textContent='امتحان تجريبي';
+ app.innerHTML=`<div class="rule" style="max-width:720px;margin:0 auto"><h2>امتحان تجريبي كأنك في المخبر</h2><p class="sub">الامتحان قرعة: تسحبين تجربة، تطبّقينها على البورد، تملئين صفحتها، ثم أسئلة فهم شامل.</p>
+<ol><li><b>القرعة والتوصيل (50):</b> تجربة عشوائية توصّلينها من الذاكرة بلا تلميح. الفاحصة تقول عدد الأخطاء فقط. المحاولة الأولى الصحيحة 50، الثانية 38، وما بعدها 25.</li><li><b>صفحة التجربة (20):</b> تقرئين الراسم وتحسبين، بقيم دفتركم: المطال بالمربعات × Volt/div، والتردد، والربح، ونسبة التعديل، ونسبة الخطأ.</li><li><b>الشفهي (30):</b> ثلاثة أسئلة فهم من <b>كل</b> التجارب، لا من تجربتك فقط. أجيبي بصوت عالٍ، ثم افتحي الجواب وقيّمي نفسك بصدق.</li><li><b>النتيجة:</b> علامة من 100، وما يجب أن تراجعيه.</li></ol>
+<div class="seg" style="margin:10px 0"><button data-n="1" aria-pressed="true">قرعة: تجربة واحدة</button><button data-n="3" aria-pressed="false">ثلاث تجارب</button></div>
+<button class="btn main" id="go">ابدئي الامتحان</button></div>`;
+ let n=1;app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;app.querySelectorAll('[data-n]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ document.getElementById('go').onclick=()=>{
+  const pick=m=>{const a=EX.filter(e=>e.m===m);return a[Math.floor(Math.random()*a.length)].id};
+  let list=[pick(1),pick(2),pick(3)];if(n===1)list=[EX[Math.floor(Math.random()*EX.length)].id];
+  st={view:'lab',ex:list[0],mode:'exam',wires:[],step:0,done:false,ctl:{},t0:Date.now(),failed:false,exam:{list,i:0,t0:Date.now(),res:[],tries:0,err:[]}};sel=null;hint=null;lab();
+ };
+}
+function examSide(ex){
+ const E=st.exam,k=E.i+1,N=E.list.length;
+ let h=`<div class="box"><div class="tb"><b>الامتحان: ${k} من ${N}</b><span class="big" id="clock">0:00</span></div><h2 style="margin-top:6px">${ex.n} ${esc(ex.t)}</h2><div class="sub" dir="ltr" style="text-align:right">${esc(ex.en)}</div></div>`;
+ if(!st.done){
+  h+=`<div class="box"><b>وصّلي التجربة من الذاكرة.</b><p class="sub" style="margin:4px 0">المحاولات: ${E.tries}. المسي مقبساً ثم آخر، والمسي سلكاً لتحذفيه.</p>
+<div class="row"><button class="btn main" id="chk">سلّمي التوصيل</button><button class="btn" id="undo" ${st.wires.length?'':'disabled'}>تراجعي</button><button class="btn" id="clr" ${st.wires.length?'':'disabled'}>امسحي</button><button class="btn" id="giveup">لا أعرف</button></div><div id="out" style="margin-top:10px"></div></div>`;
+ }else{
+  const O=E.oral,T=E.sheet;
+  h+=`<div class="box"><div class="msg ok">التوصيل: ${E.wire} من 50</div></div>`;
+  if(T.j<T.list.length){
+   const t=T.list[T.j];
+   h+=`<div class="box"><b>صفحة التجربة ${T.j+1} من ${T.list.length}</b><p style="font-size:19px;margin:8px 0">${esc(t[0])}</p>${T.res!==null?`<div class="msg ${T.res?'ok':'bad'}">${T.res?'صحيح.':'الجواب الصحيح'} ${t[1]} ${esc(t[2])}</div><button class="btn main" id="tnext" style="margin-top:8px">التالي</button>`:`<div class="row"><input id="tans" inputmode="decimal" dir="ltr" style="font:inherit;font-size:20px;width:9em;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:4px 10px" placeholder="0"><b>${esc(t[2])}</b><button class="btn main" id="tchk">تحقّقي</button></div>`}</div>`;
+  }else if(O.j<O.qs.length){
+   const qe=EX.find(e=>e.id===O.qs[O.j][0]),q=qe.q[O.qs[O.j][1]];
+   h+=`<div class="box"><b>السؤال الشفهي ${O.j+1} من ${O.qs.length}</b> <span class="sub">عن ${qe.n} ${esc(qe.t)}</span><p style="font-size:19px;margin:8px 0">${esc(q[0])}</p>${O.rev?`<div class="msg info">${esc(q[1])}</div><div class="row" style="margin-top:10px"><button class="btn main" id="knew">عرفتُه</button><button class="btn" id="miss">لم أعرفه</button></div>`:`<p class="sub">قوليه بصوت عالٍ أولاً.</p><button class="btn main" id="rev">أظهري الجواب</button>`}</div>`;
+  }else h+=`<div class="box"><button class="btn main" id="nx">${k<N?'التجربة التالية':'النتيجة'}</button></div>`;
+ }
+ return h;
+}
+function bindExam(ex){
+ const $=i=>document.getElementById(i),E=st.exam;
+ if($('chk'))$('chk').onclick=doCheck;
+ if($('undo'))$('undo').onclick=()=>{st.wires.pop();st.bad=null;lab()};
+ if($('clr'))$('clr').onclick=()=>{st.wires=[];st.bad=null;lab()};
+ if($('giveup'))$('giveup').onclick=()=>{E.err.push(`${ex.n} ${ex.t}: لم تعرفي التوصيل. ادرسيه في وضع «تعلّمي».`);st.wires=ex.S.map(w=>[w[0],w[1]]);examPass(ex,0)};
+ if($('rev'))$('rev').onclick=()=>{E.oral.rev=true;side()};
+ const mark=ok=>{const O=E.oral;const qe=EX.find(e=>e.id===O.qs[O.j][0]);if(ok)O.ok++;else E.err.push(`شفهي ${qe.n} ${qe.t}: ${qe.q[O.qs[O.j][1]][0]}`);O.j++;O.rev=false;side();snap()};
+ if($('tchk')){const go=()=>{const T=E.sheet,t=T.list[T.j],v=parseFloat(($('tans').value||'').replace(/[٫,]/g,'.').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));const ok=isFinite(v)&&Math.abs(v-t[1])<=Math.max(.05,Math.abs(t[1])*.03);T.res=ok;if(ok)T.ok++;else E.err.push(`صفحة ${ex.n} ${ex.t}: ${t[0]} الجواب ${t[1]} ${t[2]}`);side()};$('tchk').onclick=go;$('tans').onkeydown=e=>{if(e.key==='Enter')go()};$('tans').focus()}
+ if($('tnext'))$('tnext').onclick=()=>{E.sheet.j++;E.sheet.res=null;side()};
+ if($('knew'))$('knew').onclick=()=>mark(true);
+ if($('miss'))$('miss').onclick=()=>mark(false);
+ if($('nx'))$('nx').onclick=()=>{
+  E.res.push({id:ex.id,wire:E.wire,sheet:Math.round(20*E.sheet.ok/E.sheet.list.length),oral:Math.round(30*E.oral.ok/E.oral.qs.length)});
+  if(E.i+1<E.list.length){E.i++;E.tries=0;st.ex=E.list[E.i];st.wires=[];st.done=false;st.ctl={};st.bad=null;cancelAnimationFrame(raf);lab()}else examResult();
+ };
+}
+function examCheck(ex,c){
+ const E=st.exam;E.tries++;
+ if(!c.wrong.length&&!c.miss.length)return examPass(ex,E.tries===1?50:E.tries===2?38:25);
+ c.wrong.forEach(([a,b])=>E.err.push(`${ex.n} ${ex.t}: ${explain(ex,a,b)}`));
+ redraw();side();
+ document.getElementById('out').innerHTML=`<div class="msg bad">الفاحصة: في توصيلك ${c.wrong.length+c.miss.length} ${c.wrong.length+c.miss.length>2?'أخطاء':'خطأ'}. صحّحي وسلّمي من جديد.</div>`;
+}
+function examPass(ex,score){
+ const E=st.exam;E.wire=score;st.done=true;st.bad=null;
+ if(score===50){saved.stars[ex.id]=Math.min(3,(saved.stars[ex.id]||0)+1);store()}
+ const ch={};const U=UF();links(ex).forEach(([a,b])=>U.u(a,b));st.wires.forEach(([a,b])=>U.u(a,b));for(const n of ['1','2'])for(const [p,role] of Object.entries(ex.meas))if(U.f('SC.'+n)===U.f(p))ch[n]=role;
+ st.chMap=ch;
+ const all=[];EX.forEach(e=>e.q.forEach((_,i)=>all.push([e.id,i])));
+ E.oral={qs:all.sort(()=>Math.random()-.5).slice(0,3),j:0,ok:0,rev:false};
+ E.sheet={list:SHEET[ex.id],j:0,ok:0,res:null};lab();
+}
+function examResult(){
+ cancelAnimationFrame(raf);
+ const E=st.exam,tot=Math.round(E.res.reduce((a,r)=>a+r.wire+r.sheet+r.oral,0)/E.res.length),s=Math.round((Date.now()-E.t0)/1000);
+ const d=new Date();saved.exams=(saved.exams||[]).concat([{d:`${d.getDate()}/${d.getMonth()+1} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`,s:tot}]).slice(-20);store();
+ st={view:'home',ex:null,mode:'learn',wires:[],step:0,done:false,ctl:{}};
+ const msg=tot>=85?'ممتاز. أنت جاهزة لهذه التجارب.':tot>=60?'جيد. راجعي ما في القائمة وأعيدي الامتحان.':'لا بأس، هذا سبب التدريب. ادرسي التجارب في «تعلّمي» ثم أعيدي.';
+ app.innerHTML=`<div class="rule" style="max-width:760px;margin:0 auto"><div class="tb"><h2>النتيجة</h2><span class="sub">الوقت ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span></div>
+<div class="score" style="margin:10px 0">${tot}<span style="font-size:28px"> / 100</span></div><p><b>${msg}</b></p>
+<div class="bars">${E.res.map(r=>{const e=EX.find(x=>x.id===r.id);return `<div class="bar"><span>${e.n} ${esc(e.t)}</span><span><i style="width:${r.wire+r.sheet+r.oral}%"></i></span><b>${r.wire+r.sheet+r.oral}</b></div><div class="sub" style="margin:-4px 0 4px">التوصيل ${r.wire} من 50، والصفحة ${r.sheet} من 20، والشفهي ${r.oral} من 30</div>`}).join('')}</div>
+${E.err.length?`<h3 style="margin-top:12px;color:var(--deep)">راجعي هذه</h3><ul>${E.err.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p>لا أخطاء. رائع.</p>'}
+<div class="row" style="margin-top:10px"><button class="btn main" id="again">امتحان جديد</button><button class="btn" id="hm">كل التجارب</button></div></div>`;
+ document.getElementById('again').onclick=examIntro;document.getElementById('hm').onclick=home;snap();
+}
+function redraw(){const ex=EX.find(e=>e.id===st.ex);const b=document.getElementById('bench');if(!b)return;b.innerHTML=benchSvg(ex);bindBench();drawScope();snap()}
+
+/* ---------------- touch wiring ---------------- */
+function jackAt(e){const el=document.elementFromPoint(e.clientX,e.clientY);const g=el&&el.closest&&el.closest('[data-j]');return g?g.dataset.j:null}
+function svgPt(e){const sv=document.getElementById('sv'),p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(sv.getScreenCTM().inverse())}
+function addWire(a,b){
+ if(a===b)return;const ex=EX.find(e=>e.id===st.ex);if(!ex||st.mode==='learn'||st.done)return;
+ if(st.wires.some(w=>(w[0]===a&&w[1]===b)||(w[0]===b&&w[1]===a)))return;
+ st.wires.push([a,b]);st.bad=null;hint=null;sel=null;redraw();side();
+}
+function bindBench(){
+ const sv=document.getElementById('sv');if(!sv)return;
+ let start=null;
+ sv.onpointerdown=e=>{
+  const w=e.target.closest&&e.target.closest('[data-w]');
+  if(w&&st.mode!=='learn'&&!st.done){st.wires.splice(+w.dataset.w,1);st.bad=null;redraw();side();return}
+  const m=e.target.closest&&e.target.closest('[data-m]');
+  if(st.view==='tour'&&m){const i=document.getElementById('info');if(i)i.textContent=INFO[m.dataset.m];return}
+  const j=jackAt(e);if(!j){sel=null;redraw();return}
+  if(!st.ex){const i=document.getElementById('info');if(i)i.textContent=INFO[J[j].mod]||'';return}
+  if(sel&&sel!==j){addWire(sel,j);return}
+  start=j;sv.setPointerCapture?.(e.pointerId);
+ };
+ sv.onpointermove=e=>{if(!start)return;const p=svgPt(e),A=J[start];document.getElementById('drag').setAttribute('d',`M${A.x},${A.y} L${p.x},${p.y}`)};
+ sv.onpointerup=e=>{if(!start)return;const j=jackAt(e),s=start;start=null;document.getElementById('drag')?.setAttribute('d','');
+  if(j&&j!==s){addWire(s,j);return}
+  sel=sel===s?null:s;redraw()};
+}
+setInterval(()=>{const c=document.getElementById('clock');if(c&&(!st.done||st.exam)){const s=Math.round((Date.now()-(st.exam?st.exam.t0:st.t0))/1000);c.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}},1000);
+document.getElementById('homeBtn').onclick=home;
+document.getElementById('instBtn').onclick=()=>{
+ dlg.innerHTML=`<div class="dlg" id="dlgBg"><div class="box" role="dialog" aria-modal="true" aria-labelledby="dlgT"><h2 id="dlgT">المحاكي على الشاشة الرئيسية</h2>
+<p class="sub">ليفتح بلمسة واحدة مثل أي تطبيق، على الآيباد أو الآيفون:</p>
+<ol><li>افتحي رابط المحاكي في <b>Safari</b>.</li>
+<li>اضغطي زر المشاركة <span class="ico"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 11V1M4.5 4.5 8 1l3.5 3.5M3 7H1.5v10h13V7H13"/></svg></span> أعلى الشاشة.</li>
+<li>اختاري <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+<li>سمّيه «محاكي الاتصالات»، ثم <b>«إضافة»</b>.</li></ol>
+<p class="sub">على Android: افتحيه في Chrome، ثم القائمة ⋮، ثم «إضافة إلى الشاشة الرئيسية».</p>
+<p class="sub">النجوم وسجلّ الامتحانات تُحفظ على جهازك، في المكان الذي تفتحين منه المحاكي. استعملي الأيقونة دائماً.</p>
+<button class="btn main" id="dlgX">تمام</button></div></div>`;
+ const close=()=>{dlg.innerHTML=''};document.getElementById('dlgX').onclick=close;document.getElementById('dlgBg').onclick=e=>{if(e.target.id==='dlgBg')close()};document.getElementById('dlgX').focus();
+};
+addEventListener('keydown',e=>{if(e.key==='Escape')dlg.innerHTML=''});
+
+/* ---------------- boot ---------------- */
+function start(d){
+ const hx=(location.hash||'').slice(1);if(EX.find(e=>e.id===hx)){open(hx,'learn');return}
+ if(d&&d.view==='lab'&&EX.find(e=>e.id===d.ex)){st=Object.assign(st,d,{t0:Date.now()});if(st.mode==='exam'){st.mode='memory';st.done=false;st.wires=[]}lab()}else home();
+}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
