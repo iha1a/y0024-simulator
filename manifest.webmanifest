@@ -1,0 +1,15 @@
+{
+  "name": "محاكي لوحة الاتصالات Y-0024",
+  "short_name": "محاكي الاتصالات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6f7",
+  "theme_color": "#b8456f",
+  "icons": [
+    {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

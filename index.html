@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="محاكي الاتصالات">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zain:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -781,5 +782,6 @@ function start(d){
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
+<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
