@@ -4,7 +4,7 @@
 
 **جرّبيه هنا:** https://iha1a.github.io/y0024-simulator/
 
-![المحاكي: لوحة Y-0024/002 والوحدة الأساسية والراسم](screenshot.png)
+![المحاكي: مرشح التمرير المنخفض على الراسم، ومقابض المولّد](screenshot.png)
 
 ## تحميله
 
@@ -65,11 +65,11 @@
 
 ## التقنية
 
-- ملف HTML واحد: SVG للبورد، وJavaScript عادي بلا مكتبات ولا خادم، وخط Zain.
+- ملف HTML واحد: SVG للبورد، وJavaScript عادي بلا مكتبات ولا خادم، وخطا Amiri وIBM Plex Sans Arabic.
 - القراءات والتجارب التي وصّلتها تُحفظ في المتصفح نفسه (localStorage).
 - رابط مباشر لكل تجربة، مثل `#e21` للتعديل المطالي.
 - الموقع تطبيق ويب قابل للتثبيت (manifest وservice worker)، فيعمل بلا إنترنت بعد أول فتح.
-- الخط Zain مرخّص برخصة SIL Open Font License، ونصّها في `FONT-LICENSE-Zain-OFL.txt`.
+- الخطان Amiri وIBM Plex Sans Arabic مرخّصان برخصة SIL Open Font License، ونصّاها في `FONT-LICENSE-Amiri-OFL.txt` و`FONT-LICENSE-IBM-Plex-OFL.txt`.
 - رموز القوانين بخط STIX، ورخصته في `FONT-LICENSE-STIX.txt`.
 
 **تشغيله محلياً:** افتحي `index.html` في أي متصفح.
