@@ -294,7 +294,7 @@ b,button,.btn,.sub b{font-weight:600}h1,h2,h3,.top h1,.hello h2,.one h2,.ct h2,.
 .wrap{padding:20px 12px 24px}.hello{padding:2px 6px}.hello h2{font-size:36px}.wv{display:none}.mod h3{font-size:24px}.ct h2{font-size:26px}.p-scope .ct{padding-bottom:4px}.p-scope .ct .cr{display:none}.p-scope .ct h2{font-size:22px}
 #scr{height:24dvh}body:has(#pan .lw) #scr{height:17dvh}.shead button{min-height:34px;font-size:13.5px;padding:0 11px}.sfoot{gap:2px 6px}.pan{border-radius:24px;padding:10px}.pan .tabs button{padding:0 2px;font-size:14.5px}.one{padding:20px 16px;margin-top:2px}.one .lead{font-size:17.5px}.one .law .mth{font-size:25px}
 .fitw .voice{padding:9px 12px;font-size:14px;line-height:1.5}.fitw .arc{width:176px;height:88px}.btn{padding-inline:14px}
-#app.prac{height:calc(100dvh - var(--hh));min-height:520px;display:flex;flex-direction:column;gap:9px;padding-bottom:12px}.prac .lab,.prac .side,.prac .box{display:contents}.prac .ct{padding:0 6px}.prac .tabs{order:1;flex:none}.prac .qs{order:2;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding:0}.prac .qs li{border:0;margin:0;padding:7px 4px;background:#fffafc;border-radius:16px;display:grid;justify-items:center;text-align:center;font-size:14px;line-height:1.4;position:relative}.prac .qs .sub{display:block;font-size:13px}.prac .qs .tick{position:absolute;top:-6px;inset-inline-start:-2px;width:20px;height:20px;font-size:12px;display:none}.prac .qs .tick.on{display:grid;place-items:center}.prac .box>.sub{order:3;margin:0!important;text-align:center;font-size:13.5px;line-height:1.45}.prac .bench{order:4;flex:1;min-height:0;padding:8px;display:block;overflow:auto}.p-wire.prac .bench svg#sv{width:860px;height:auto;max-width:none}.prac #out{order:5;margin:0!important;max-height:26dvh;overflow:auto;border-radius:18px;flex:none}.prac #out:empty{display:none}.prac .row{order:6;flex-wrap:nowrap;justify-content:center;flex:none}.prac .row .btn{flex:1;padding-inline:6px;font-size:15px}
+#app.prac{height:calc(100dvh - var(--hh));min-height:520px;display:flex;flex-direction:column;gap:9px;padding-bottom:12px}.prac .lab,.prac .side,.prac .box{display:contents}.prac .ct{padding:0 6px}.prac .tabs{order:1;flex:none}.prac .qs{order:2;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding:0}.prac .qs li{border:0;margin:0;padding:7px 4px;background:#fffafc;border-radius:16px;display:grid;justify-items:center;text-align:center;font-size:14px;line-height:1.4;position:relative}.prac .qs .sub{display:block;font-size:13px}.prac .qs .tick{position:absolute;top:-6px;inset-inline-start:-2px;width:20px;height:20px;font-size:12px;display:none}.prac .qs .tick.on{display:grid;place-items:center}.prac .pkr{order:3;margin:0}.prac .bench{order:4;flex:1;min-height:0;padding:8px;display:block;overflow:auto}.prac #out{order:5;margin:0!important;max-height:26dvh;overflow:auto;border-radius:18px;flex:none}.prac #out:empty{display:none}.prac .row{order:6;flex-wrap:nowrap;justify-content:center;flex:none}.prac .row .btn{flex:1;padding-inline:6px;font-size:15px}
 .reads .rd i:not(:last-child){display:none}#rec{font-size:14px;padding-inline:12px}}
 @media(max-width:1000px){body:has(#pan .lw) .scrw .arc{display:none!important}body:has(#pan .lw) .shead button{display:block!important}}
 @media(max-width:380px){.top .nv button{padding:0 5px;font-size:13.5px}#logo{width:34px;height:34px}.hello h2{font-size:31px}.reads .rd{gap:5px}.reads .rd span{min-width:40px;font-size:13px}.reads .rd i:not(:last-child){display:none}.reads .rd i{margin-left:4px}.reads .ra{grid-column:1/-1;grid-row:auto;flex-direction:row;justify-content:space-between}.pan .tabs button{font-size:13px}.fitw .now{display:none}}
@@ -304,9 +304,19 @@ b,button,.btn,.sub b{font-weight:600}h1,h2,h3,.top h1,.hello h2,.one h2,.ct h2,.
 @media(max-width:1000px) and (max-height:520px) and (orientation:landscape){:root{--hh:50px}.top .nv button{min-height:40px}#logo{width:34px;height:34px}.wrap{padding:16px 14px 12px}.p-scope .ct,.fitw .ct{display:none}
 #app.p-scope>.con{grid-template-columns:minmax(0,1fr) minmax(290px,43%);grid-template-rows:minmax(0,1fr)}#scr,body:has(#pan .lw) #scr{height:0;flex:1}.shead button{min-height:30px}.sfoot{display:none}.strip{margin:-6px 0 6px;font-size:14px}
 #app.fitw{display:block;min-height:0;padding-bottom:10px}.fitw .lab{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:12px;height:100%}.fitw .side{display:flex;order:1;gap:8px;min-height:0}.fitw .bench{overflow:auto;display:block;padding:8px}.fitw .bench svg#sv{height:auto}.fitw .end{grid-template-columns:1fr}.fitw .voice{min-height:0}.fitw .arc{width:164px;height:82px;margin:auto auto 0}.fitw .pg{display:none}.mods{grid-template-columns:1fr 1fr}
-#app.prac{display:block;min-height:0}.prac .lab{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:12px;height:100%}.prac .side{display:flex;order:1;gap:8px;overflow:auto;min-height:0}.prac .box>.sub,.prac .ct{display:none}.prac .row{flex-wrap:wrap}.prac .row .btn{flex:1 1 40%}.reads .rd i:not(:last-child){display:none}.reads .rd span{min-width:44px}
+#app.prac{display:block;min-height:0}.prac .lab{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:12px;height:100%}.prac .side{display:flex;order:1;gap:8px;overflow:auto;min-height:0}.prac .ct{display:none}.prac .row{flex-wrap:wrap}.prac .row .btn{flex:1 1 40%}.reads .rd i:not(:last-child){display:none}.reads .rd span{min-width:44px}
 #app.p-scope>.con:has(.pcs){grid-template-columns:minmax(0,1fr)}.prac #out{max-height:none}
 .p-wire:not(.fitw):not(.prac) .ct{display:none}.p-wire:not(.fitw):not(.prac) .lab{grid-template-columns:minmax(0,1fr) 286px}.p-wire:not(.fitw):not(.prac) .side{order:1;position:sticky;top:64px;align-self:start}}
+
+/* wiring by hand */
+.pkr{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin:10px 0;min-height:40px}.pkr .sub{margin:0;flex:1 1 150px;font-size:14px;line-height:1.5}.pkr b{color:var(--deep)}.pkr .lk{padding:2px 8px;font-size:inherit;min-height:0;line-height:1.7;display:inline}
+.zm{display:flex;background:#fffafc;border-radius:99px;box-shadow:0 2px 10px #7a1f4414;flex:none}.zm button{border:0;background:none;font:600 14px/1 "Plex Ar",sans-serif;color:var(--deep);height:40px;min-width:40px;padding:0 8px;cursor:pointer;border-radius:99px}.zm #zi,.zm #zo{font-size:21px}.zm button:disabled{opacity:.3;cursor:default}
+.prac .bench{direction:ltr;display:block;overflow:auto;padding:10px;touch-action:pan-x pan-y;overscroll-behavior:contain;cursor:grab}.p-wire.prac .bench svg#sv{height:auto;max-width:none;min-height:0;display:block;margin:0 auto;filter:none}
+@media(min-width:761px) and (min-height:521px){.prac .bench{height:calc(100dvh - var(--hh) - 74px);min-height:420px}#app.prac{padding-bottom:0}}
+@media(max-height:520px){.prac .bench{height:calc(100dvh - var(--hh) - 20px)}.prac .side .box{padding:10px 12px}.prac .qs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0}.prac .qs li{border:0;padding:2px 0;display:block;text-align:center;font-size:12.5px;line-height:1.4}.prac .qs .sub{display:block;font-size:12px}.prac .qs .tick:not(.on){display:none}.prac .pkr{flex-wrap:nowrap;margin:6px 0;min-height:36px;gap:6px}.prac .pkr .sub{font-size:12.5px;line-height:1.35;flex:1 1 0;min-width:0}.prac .zm button{height:34px;min-width:30px;padding:0 5px;font-size:12px}.prac .row{gap:6px}.prac .row .btn{min-height:40px;padding-block:6px;font-size:14.5px}}
+@media(min-width:761px) and (max-width:1000px) and (min-height:521px){#app.prac{height:calc(100dvh - var(--hh));display:flex;flex-direction:column;padding-bottom:14px}.prac .lab{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}.prac .bench{flex:1;height:auto;min-height:0}.prac .side{order:-1;flex:none;width:100%;max-width:none}.prac .side .box{padding:12px 16px}.prac .qs{display:flex;gap:18px;margin:0}.prac .qs li{border:0;padding:4px 0}.prac #out{max-height:20dvh;overflow:auto}.prac .side .row .btn{flex:1}}
+#tags{pointer-events:none}.tg rect{fill:#fffafc;stroke:#c2185b55;stroke-width:1}.tg text{text-anchor:middle;font-family:"Plex Ar",sans-serif;font-weight:600;fill:var(--ink)}.tg.a rect{fill:var(--deep)}.tg.a text{fill:#fff}.rg{fill:none;stroke:var(--deep)}.rg.b{stroke:var(--accent,#c2185b)}
+@media(max-width:760px){.pkr{flex-wrap:nowrap;min-height:38px;padding:0 4px}.pkr .sub{font-size:13px;line-height:1.35;flex:1 1 0;min-width:0}.zm button{height:36px;min-width:34px;padding:0 6px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -1416,11 +1426,11 @@ function side(){
  }else{
   const {c,cats}=progress(ex);
   h+=`<div class="box"><ul class="qs">${[['pwr','من يغذّي؟'],['sig','من يعطي الإشارة؟'],['scp','أين أنظر؟']].map(([k,l])=>`<li><span class="tick ${cats[k][0]===cats[k][1]?'on':''}">${cats[k][0]===cats[k][1]?'✓':''}</span><span>${l} <span class="sub">${cats[k][0]} من ${cats[k][1]}</span></span></li>`).join('')}</ul>
-<p class="sub" style="margin:6px 0">المسي مقبساً ثم مقبساً آخر (أو اسحبي بينهما). المسي سلكاً لتحذفيه.</p>
+<div class="pkr"><p class="sub" id="pk"></p><span class="zm" role="group" aria-label="حجم اللوحة"><button id="zi" aria-label="تكبير اللوحة">+</button><button id="za"></button><button id="zo" aria-label="تصغير اللوحة">−</button></span></div>
 <div class="row"><button class="btn main" id="chk">تحقّقي</button><button class="btn" id="hnt">تلميح</button><button class="btn" id="undo" ${st.wires.length?'':'disabled'}>تراجعي</button><button class="btn" id="clr" ${st.wires.length?'':'disabled'}>امسحي</button></div>
 <div id="out" style="margin-top:10px"></div></div>`;
  }
- el.innerHTML=h;arcWire();
+ el.innerHTML=h;arcWire();if(document.getElementById('sv')&&document.getElementById('pk')){marks();zoomUi()}
  el.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.mode;st.wires=[];st.step=0;st.done=false;st.pane='wire';st.swap=0;st.dev=null;st.bad=null;st.failed=false;st.t0=Date.now();hint=null;sel=null;lab()});
  const $=i=>document.getElementById(i);
  if($('prev'))$('prev').onclick=()=>{st.step--;lab()};
@@ -1455,42 +1465,80 @@ function doCheck(){
  redraw();
  out.innerHTML=`<div class="msg bad"><b>${c.wrong.length?`في غير مكانه: ${wn(c.wrong.length)} (متقطع في الصورة)`:''}${c.wrong.length&&c.miss.length?'. ':''}${c.miss.length?`ينقص: ${wn(c.miss.length)}`:''}</b><ul>${items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`;
 }
-function seeWire(){const b=document.getElementById('bench'),w=st.wires[st.wires.length-1];if(!b||b.scrollWidth<=b.clientWidth+4)return;const k=b.scrollWidth/1000,x=w?(J[w[0]].x+J[w[1]].x)/2:exNow()?Math.min(...Object.values(J).filter(j=>exNow().S.some(q=>q.includes(j.id))).map(j=>j.x))+200:0;b.scrollLeft=x*k-b.clientWidth/2}
+function seeWire(){return;const b=document.getElementById('bench'),w=st.wires[st.wires.length-1];if(!b||b.scrollWidth<=b.clientWidth+4)return;const k=b.scrollWidth/1000,x=w?(J[w[0]].x+J[w[1]].x)/2:exNow()?Math.min(...Object.values(J).filter(j=>exNow().S.some(q=>q.includes(j.id))).map(j=>j.x))+200:0;b.scrollLeft=x*k-b.clientWidth/2}
 function redraw(){const ex=EX.find(e=>e.id===st.ex);const b=document.getElementById('bench');if(!b)return;b.innerHTML=benchSvg(ex);bindBench();if(ex)refresh();else drawScope();snap()}
 
 /* ---------------- touch wiring ---------------- */
-function jackAt(e){ // the nearest jack within a fingertip
- const sv=document.getElementById('sv'),r=sv.getBoundingClientRect(),p=svgPt(e),lim=(e.pointerType==='mouse'?15:21)*1000/r.width;let b=null,d=lim;
- for(const k in J){const q=Math.hypot(J[k].x-p.x,J[k].y-p.y);if(q<d){d=q;b=k}}return b}
-function svgPt(e){const sv=document.getElementById('sv'),p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(sv.getScreenCTM().inverse())}
+/* the first socket stays chosen until the second one is touched: moving or zooming the board never drops it */
+const canWire=()=>!!st.ex&&st.pane==='wire'&&st.mode==='practice'&&!st.done,nameOf=j=>J[j].name.replace(/[\u2066-\u2069]/g,'');
+let D=null,over=null,ptr=null,edgeRaf=0,zoomV=null;
+const bz=()=>{const s=document.getElementById('sv');return s?s.getBoundingClientRect().width/1000:1};
+function svgPt(e){const r=document.getElementById('sv').getBoundingClientRect(),s=r.width/1000;return{x:(e.clientX-r.left)/s,y:(e.clientY-r.top)/s}}
+function jackAt(e,skip){ // the nearest socket within a fingertip
+ const p=svgPt(e),s=bz();let b=null,d=(e.pointerType==='mouse'?16:26)/s;
+ for(const k in J){if(k===skip)continue;const q=Math.hypot(J[k].x-p.x,J[k].y-p.y);if(q<d){d=q;b=k}}return b}
+function wireAt(e){const R=e.pointerType==='mouse'?[0,4,-4]:[0,7,-7,12,-12];for(const y of R)for(const x of R){const w=document.elementFromPoint(e.clientX+x,e.clientY+y)?.closest?.('[data-w]');if(w)return +w.dataset.w}return -1}
 function addWire(a,b){
- if(a===b)return;const ex=EX.find(e=>e.id===st.ex);if(!ex||st.mode==='learn'||st.done)return;
- if(st.wires.some(w=>(w[0]===a&&w[1]===b)||(w[0]===b&&w[1]===a)))return;
- st.wires.push([a,b]);st.bad=null;hint=null;sel=null;redraw();side();
+ if(a===b||!canWire())return;
+ if(st.wires.some(w=>(w[0]===a&&w[1]===b)||(w[0]===b&&w[1]===a))){choose(null);toast('هذا السلك موجود');return}
+ st.wires.push([a,b]);st.bad=null;hint=null;sel=over=null;redraw();side();
 }
+function choose(j){sel=j;document.querySelectorAll('#sv .jk').forEach(g=>g.classList.toggle('sel',g.dataset.j===j));marks()}
+/* names of the chosen socket and of the one under the finger, and the wire that follows it */
+function marks(){
+ const sv=document.getElementById('sv');if(!sv)return;let g=document.getElementById('tags');if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='tags';sv.append(g)}
+ const from=D&&D.go?D.from:sel,u=1/bz(),A=from&&J[from],T=over&&over!==from?J[over]:null;
+ const tag=(j,c,up)=>{const t=nameOf(j.id),w=t.length*7.6*u+20*u,x=Math.max(w/2+4,Math.min(996-w/2,j.x));let y=j.y-up*u;if(y<18*u)y=j.y+34*u;return `<g class="tg ${c}"><rect x="${x-w/2}" y="${y-14*u}" width="${w}" height="${26*u}" rx="${13*u}"/><text x="${x}" y="${y+4.5*u}" style="font-size:${13.5*u}px">${esc(t)}</text></g>`};
+ const ring=(j,c)=>`<circle class="rg ${c}" cx="${j.x}" cy="${j.y}" r="${Math.max(13,12*u)}" stroke-width="${3*u}"/>`;
+ const near=A&&T&&Math.hypot(A.x-T.x,A.y-T.y)*bz()<90;
+ g.innerHTML=(A?ring(A,'a')+tag(A,'a',near&&A.y>T.y?-36:30):'')+(T?ring(T,'b')+tag(T,'b',ptr&&ptr.t!=='mouse'&&!near?58:near&&T.y>=A.y?-36:30):'');
+ const d=document.getElementById('drag');if(d){const p=T||(ptr&&A?svgPt({clientX:ptr.x,clientY:ptr.y}):null);d.setAttribute('d',A&&p&&(D&&D.go||ptr&&ptr.t==='mouse')?`M${A.x},${A.y} L${p.x},${p.y}`:'')}
+ const k=document.getElementById('pk');if(k)k.innerHTML=sel?`من <b><bdi>${esc(nameOf(sel))}</bdi></b> إلى… <button class="lk" id="pkx">إلغاء</button>`:'المسي مقبساً ثم الثاني، أو اسحبي بينهما.';const x=document.getElementById('pkx');if(x)x.onclick=()=>choose(null);
+}
+/* near an edge the board moves by itself, so one drag reaches any socket */
+function edge(){cancelAnimationFrame(edgeRaf);const b=document.getElementById('bench');if(!D||!D.go||!b)return;const r=b.getBoundingClientRect(),m=46,f=(v,a,z)=>v<a+m?-(a+m-v)/4:v>z-m?(v-z+m)/4:0,c=q=>Math.max(-13,Math.min(13,q)),l=b.scrollLeft,t=b.scrollTop;
+ const g=(q,d)=>q*d>0&&Math.abs(d)>12?c(q):0;b.scrollLeft+=g(f(ptr.x,r.left,r.right),ptr.x-D.x);b.scrollTop+=g(f(ptr.y,Math.max(r.top,60),Math.min(r.bottom,innerHeight)),ptr.y-D.y);if(l!==b.scrollLeft||t!==b.scrollTop){over=jackAt({clientX:ptr.x,clientY:ptr.y,pointerType:ptr.t},D.from);marks()}edgeRaf=requestAnimationFrame(edge)}
+/* size of the board while wiring: large enough for a finger, whole board one press away */
+function fitZ(){const b=document.getElementById('bench');return Math.min((b.clientWidth-20)/1000,(b.clientHeight-20)/1125)}
+function autoZ(){const b=document.getElementById('bench'),w=(b.clientWidth-20)/1000;return Math.max(fitZ(),innerWidth<=760||innerHeight<=520?.86:Math.min(w,.95))}
+function setZ(z,cx,cy){const b=document.getElementById('bench'),sv=document.getElementById('sv');if(!b||!sv||!app.classList.contains('prac'))return;const r=b.getBoundingClientRect();cx??=r.left+r.width/2;cy??=r.top+r.height/2;const p=svgPt({clientX:cx,clientY:cy}),f=fitZ();zoomV=Math.max(f,Math.min(1.7,z));sv.style.width=zoomV*1000+'px';const q=sv.getBoundingClientRect();b.scrollLeft+=q.left+p.x*zoomV-cx;b.scrollTop+=q.top+p.y*zoomV-cy;marks();zoomUi()}
+function zoomUi(){const f=fitZ(),o=document.getElementById('zo'),i=document.getElementById('zi'),a=document.getElementById('za');if(!o)return;const z=bz();o.disabled=z<=f*1.01;i.disabled=z>=1.69;const w=z<=f*1.01;a.textContent=w?'تكبير':'اللوحة كاملة';o.onclick=()=>setZ(z/1.25);i.onclick=()=>setZ(z*1.25);a.onclick=()=>setZ(w?Math.max(autoZ(),f*1.4):f)}
+let aimed=null; // the board opens at the experiment and keeps its place while she wires
+function aim(ex){const b=document.getElementById('bench'),sv=document.getElementById('sv');if(!b||!sv)return;zoomV=Math.max(fitZ(),aimed&&aimed.id===ex.id&&zoomV||autoZ());sv.style.width=zoomV*1000+'px';
+ if(aimed&&aimed.id===ex.id){b.scrollLeft=aimed.x;b.scrollTop=aimed.y}else{const q=Object.values(J).filter(j=>ex.S.some(w=>w.includes(j.id))&&/^P\d/.test(j.id));if(q.length){const X=q.map(j=>j.x),o=sv.offsetLeft;b.scrollLeft=o+(Math.min(...X)+Math.max(...X))/2*zoomV-b.clientWidth/2;b.scrollTop=(Math.min(...q.map(j=>j.y))-62)*zoomV}}
+ const keep=()=>{aimed={id:ex.id,x:b.scrollLeft,y:b.scrollTop}};keep();b.onscroll=keep;marks();zoomUi()}
 function bindBench(){
- const sv=document.getElementById('sv');if(!sv)return;
- let start=null;
- sv.onpointerdown=e=>{
-  const w=e.target.closest&&e.target.closest('[data-w]');
-  if(w&&st.mode!=='learn'&&!st.done){st.wires.splice(+w.dataset.w,1);st.bad=null;redraw();side();return}
-  const m=e.target.closest&&e.target.closest('[data-m]');
-  if(st.view==='tour'&&m){const i=document.getElementById('info');if(i)i.textContent=INFO[m.dataset.m];return}
-  if(st.ex){const q=s=>e.target.closest&&e.target.closest(s);
-   if(q('[data-sw]')){power();return}
-   const t=q('[data-tg]');if(t){const k=t.dataset.tg;setVal('dev',k,st.dev[k]?0:1);redraw();return}
-   if(q('[data-pt]')){st.tab='board';goPane('scope');return}
-   if(m&&!jackAt(e)&&!sel){const g=genOf(st.ex),k=m.dataset.m;if(k==='SC'||(k==='FG01'&&g.f)||(k==='OSC01'&&g.o)){st.tab=k==='SC'?'scope':'gen';st.gn=k==='OSC01'?'o':'f';goPane('scope');return}}}
-  const j=jackAt(e);if(!j){sel=null;redraw();return}
-  if(!st.ex){const i=document.getElementById('info');if(i)i.textContent=INFO[J[j].mod]||'';return}
-  if(sel&&sel!==j){addWire(sel,j);return}
-  start=j;sv.setPointerCapture?.(e.pointerId);
- };
- sv.onpointermove=e=>{if(!start)return;const p=svgPt(e),A=J[start];document.getElementById('drag').setAttribute('d',`M${A.x},${A.y} L${p.x},${p.y}`)};
- sv.onpointerup=e=>{if(!start)return;const j=jackAt(e),s=start;start=null;document.getElementById('drag')?.setAttribute('d','');
-  if(j&&j!==s){addWire(s,j);return}
-  sel=sel===s?null:s;redraw()};
+ const sv=document.getElementById('sv'),b=document.getElementById('bench');if(!sv)return;D=null;over=null;ptr=null;let pin=null;
+ if(app.classList.contains('prac')&&zoomV)sv.style.width=zoomV*1000+'px';
+ const two=e=>{const [a,c]=e.touches;return{d:Math.hypot(a.clientX-c.clientX,a.clientY-c.clientY),x:(a.clientX+c.clientX)/2,y:(a.clientY+c.clientY)/2}};
+ sv.addEventListener('touchstart',e=>{if(!canWire())return;if(e.touches.length===2){pin={...two(e),z:bz()};D=null;over=null;marks();e.preventDefault()}else if(jackAt(e.touches[0]))e.preventDefault()},{passive:false});
+ sv.addEventListener('touchmove',e=>{if(pin&&e.touches.length===2){const t=two(e);setZ(pin.z*t.d/pin.d,t.x,t.y);if(e.cancelable)e.preventDefault()}},{passive:false});
+ sv.addEventListener('touchend',()=>{pin=null});
+ sv.addEventListener('wheel',e=>{if(e.ctrlKey&&canWire()){e.preventDefault();setZ(bz()*Math.exp(-e.deltaY/160),e.clientX,e.clientY)}},{passive:false});
+ sv.onpointerdown=e=>{if(e.button||pin)return;if(D){D=null;over=null;marks();return}const j=canWire()?jackAt(e):null;D={id:e.pointerId,x:e.clientX,y:e.clientY,from:j,go:0,sl:b.scrollLeft,st:b.scrollTop};ptr={x:e.clientX,y:e.clientY,t:e.pointerType};if(j)try{sv.setPointerCapture(e.pointerId)}catch{}};
+ sv.onpointermove=e=>{ptr={x:e.clientX,y:e.clientY,t:e.pointerType};
+  if(D){if(D.id!==e.pointerId)return;const m=Math.hypot(e.clientX-D.x,e.clientY-D.y);if(m>(ptr.t==='mouse'?6:10))D.mv=1;
+   if(D.from){if(!D.go&&m>(ptr.t==='mouse'?16:26)){D.go=1;edge()}if(D.go){over=jackAt(e,D.from);marks()}}
+   else if(D.mv&&ptr.t==='mouse'&&canWire()){b.scrollLeft=D.sl-(e.clientX-D.x);b.scrollTop=D.st-(e.clientY-D.y)}return}
+  if(ptr.t==='mouse'&&canWire()){over=jackAt(e);marks()}};
+ sv.onpointerleave=()=>{if(!D){over=null;ptr=null;marks()}};
+ sv.onpointercancel=()=>{const d=D;D=null;over=null;ptr=null;cancelAnimationFrame(edgeRaf);if(d&&d.from&&!sel)choose(d.from);else marks()};
+ sv.onpointerup=e=>{const d=D;if(!d||d.id!==e.pointerId)return;D=null;cancelAnimationFrame(edgeRaf);if(ptr&&ptr.t!=='mouse')ptr=null;over=null;
+  if(d.from){const k=d.go?jackAt(e,d.from):null;if(k)addWire(d.from,k);else if(d.go)choose(d.from);else if(sel&&sel!==d.from)addWire(sel,d.from);else choose(sel===d.from?null:d.from);return}
+  if(!d.mv)tapBoard(e)};
 }
+/* a tap that is not on a socket */
+function tapBoard(e){const q=s=>e.target.closest&&e.target.closest(s),m=q('[data-m]'),i=document.getElementById('info');
+ if(!st.ex){const j=jackAt(e),t=j?INFO[J[j].mod]:m&&INFO[m.dataset.m];if(i&&t)i.textContent=t;return}
+ if(canWire()&&!sel){const w=wireAt(e);if(w>=0){st.wires.splice(w,1);st.bad=null;redraw();side();return}}
+ if(q('[data-sw]')){power();return}
+ const t=q('[data-tg]');if(t){const k=t.dataset.tg;setVal('dev',k,st.dev[k]?0:1);redraw();return}
+ if(st.mode==='learn'&&!st.done){if(jackAt(e))toast('هنا تُرسم الأسلاك وحدها. لتوصّلي أنتِ اختاري «وصّلي بنفسك».');return}
+ if(!st.done)return;
+ if(q('[data-pt]')){st.tab='board';goPane('scope');return}
+ if(m){const g=genOf(st.ex),k=m.dataset.m;if(k==='SC'||(k==='FG01'&&g.f)||(k==='OSC01'&&g.o)){st.tab=k==='SC'?'scope':'gen';st.gn=k==='OSC01'?'o':'f';goPane('scope')}}
+}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)choose(null)});
 document.getElementById('homeBtn').onclick=home;
 document.getElementById('instBtn').onclick=()=>{
  dlg.innerHTML=`<div class="dlg" id="dlgBg"><div class="box" role="dialog" aria-modal="true" aria-labelledby="dlgT"><h2 id="dlgT">المحاكي على الشاشة الرئيسية</h2>
@@ -1512,19 +1560,16 @@ function swell(now){const H=document.querySelector('.top').offsetHeight,s=docume
  const draw=()=>{const x=sw.x,k=sw.w,d=k>4?13:0;s.style.height=H+24+'px';s.setAttribute('viewBox',`0 0 ${w} ${H+24}`);s.innerHTML=`<path class="hf" d="M0 0H${w}V${H-6}C${w} ${H-2} ${w-6} ${H} ${w-14} ${H}H${x+k}C${x+k*.62} ${H} ${x+k*.62} ${H+d} ${x} ${H+d}S${x-k*.62} ${H} ${x-k} ${H}H14C6 ${H} 0 ${H-2} 0 ${H-6}Z"/>${d?`<circle cx="${x}" cy="${H-7+d}" r="3.2" class="hl"/>`:''}`};
  cancelAnimationFrame(swA);if(sw.x===null||now||calm||document.hidden){sw={x:tx,w:tw};return draw()}
  const go=()=>{sw.x+=(tx-sw.x)*.2;sw.w+=(tw-sw.w)*.2;if(Math.abs(tx-sw.x)+Math.abs(tw-sw.w)<.5){sw={x:tx,w:tw};return draw()}draw();swA=requestAnimationFrame(go)};go()}
-addEventListener('resize',()=>{swell(1);voice()});document.fonts&&document.fonts.ready.then(()=>swell(1));
+addEventListener('resize',()=>{swell(1);voice();if(app.classList.contains('prac')&&document.getElementById('sv')){zoomV=null;aimed=null;aim(exNow())}});document.fonts&&document.fonts.ready.then(()=>swell(1));
 const groupOf=id=>GROUPS.find(g=>g[1].includes(id))[0];
 function chrome(){
  const h=document.getElementById('hnav'),ex=st.view!=='home'&&exNow();h.hidden=!!ex;if(!ex)h.innerHTML=[['home','التجارب'],['laws','القوانين'],['rules','التوصيل'],['tour','الجهاز']].map(([k,l])=>`<button data-h="${k}" ${k===(st.view==='home'?'home':'tour')?'aria-current="page"':''}>${l}</button>`).join('');
  h.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.h;if(st.view!=='home')home();if(k!=='home')document.getElementById(k).click()});
  if(ex){const c=document.createElement('div');c.className='ct';c.innerHTML=`<button class="cr"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>${groupOf(ex.id)}</button><h2>${esc(ex.t)}</h2>`;c.firstChild.onclick=()=>home();app.prepend(c)}
  const T=document.getElementById('ttl');if(ex)T.innerHTML=st.pane==='scope'?`<span class="nm">${ex.n}</span> ${esc(ex.t)}`:'محاكي لوحة الاتصالات';app.classList.toggle('fitw',!!ex&&st.pane==='wire'&&st.mode==='learn');
- const pr=!!ex&&st.pane==='wire'&&st.mode==='practice'&&!st.done;app.classList.toggle('prac',pr);if(pr&&innerWidth<=760||pr&&innerHeight<=520)aim(ex);else aimed=null;
+ const pr=!!ex&&st.pane==='wire'&&st.mode==='practice'&&!st.done;app.classList.toggle('prac',pr);if(pr)aim(ex);else{aimed=null;zoomV=null}
  swell();
 }
-let aimed=null; // on a phone the board opens at the experiment, and keeps its place while she wires
-function aim(ex){const b=document.getElementById('bench'),q=Object.values(J).filter(j=>ex.S.some(w=>w.includes(j.id))&&/^P\d/.test(j.id)),k=b.scrollWidth/1000;if(aimed&&aimed.id===ex.id){b.scrollLeft=aimed.x;b.scrollTop=aimed.y}else if(q.length){const m=f=>(Math.min(...q.map(f))+Math.max(...q.map(f)))/2;b.scrollLeft=m(j=>j.x)*k-b.clientWidth/2;b.scrollTop=m(j=>j.y)*k-b.clientHeight/2}
- aimed={id:ex.id,x:b.scrollLeft,y:b.scrollTop};b.addEventListener('scroll',()=>{aimed={id:ex.id,x:b.scrollLeft,y:b.scrollTop}},{passive:true})}
 function home(){stopAuto();home0();chrome()}
 function lab(){clearTimeout(autoT);lab0();chrome();if(st.pane==='scope')arcScope(1);else if(st.pane==='wire'){voice();if(auto)autoNext()}if(st.pane!=='wire')auto=0}
 function refresh(...a){refresh0(...a);if(st.pane==='scope')arcScope()}
