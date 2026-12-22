@@ -1,6 +1,6 @@
 # محاكي لوحة الاتصالات Y-0024
 
-محاكي تفاعلي لمجموعة تدريب الاتصالات التماثلية والرقمية **Yildirim Y-0024**. أتدرّب فيه على توصيل تجارب المخبر قبل الامتحان العملي، من الآيباد أو الموبايل أو الحاسوب، بلا تنزيل ولا تسجيل.
+محاكي تفاعلي لمجموعة تدريب الاتصالات التماثلية والرقمية **Yildirim Y-0024**. أعمل فيه على تجارب المخبر الاثنتي عشرة كأنني أمام البورد: توصيل، وتشغيل، وضبط، وقياس، من الآيباد أو الموبايل أو الحاسوب، بلا تنزيل ولا تسجيل.
 
 **جرّبيه هنا:** https://iha1a.github.io/y0024-simulator/
 
@@ -10,15 +10,12 @@
 
 | الطريقة | لمن | كيف |
 |---|---|---|
-| **الموقع** | كل الأجهزة | افتحي الرابط. على Android يعرض Chrome «تثبيت التطبيق»، وعلى الآيفون والآيباد: Safari، ثم زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية». بعد أول فتح يعمل بلا إنترنت. |
-| **تطبيق Android** | Android 5 فأحدث | حمّلي `y0024-simulator.apk` من [صفحة الإصدارات](https://github.com/iha1a/y0024-simulator/releases/latest) وثبّتيه. قد يطلب الجهاز السماح بالتثبيت من هذا المصدر. يعمل بلا إنترنت. |
-| **ملف HTML واحد** | الحاسوب وAndroid | حمّلي `y0024-simulator.html` من [صفحة الإصدارات](https://github.com/iha1a/y0024-simulator/releases/latest)، وافتحيه في المتصفح. فيه كل شيء مع الخط، ويعمل بلا إنترنت. على الآيفون لا تعمل الملفات المحلية، فاستعملي الرابط. |
+| **الموقع** | كل الأجهزة | افتحي الرابط. ولإضافته إلى الشاشة الرئيسية: في Safari زر المشاركة، وفي Chrome القائمة ⋮. بعد أول فتح يعمل بلا إنترنت. |
+| **ملف HTML واحد** | الحاسوب | افتحي [y0024-simulator.html](y0024-simulator.html) واضغطي زر التنزيل، ثم افتحي الملف في المتصفح. فيه كل شيء مع الخط، ويعمل بلا إنترنت. على الآيفون لا تعمل الملفات المحلية، فاستعملي الرابط. |
 
 ## المشكلة
 
 أنا طالبة هندسة معلوماتية في السنة الثالثة. في العملي لمادة أساسيات الاتصالات نطبّق اثنتي عشرة تجربة على هذا البورد: المهتزات، ومرشحات التمرير العالي والمنخفض وتمرير الحزمة، والتعديل المطالي، والتعديل المطالي مع كبت الحامل، والتعديل الترددي.
-
-والامتحان قرعة: أسحب ورقة فيها تجربة، فأطبّقها على البورد، وأرسم إشارة الخرج وأملأ جدولها، ثم أُسأل عن أي تجربة.
 
 البورد موجود في المخبر فقط، فلم أكن أستطيع التدرّب على التوصيل في البيت. كنت أحفظ القوانين، لكن أمام البورد لا أعرف أين أضع كل سلك: أي وحدة تغذية، وأي مقبس على أي لوحة، وأين أوصل الراسم.
 
@@ -38,16 +35,19 @@
 
 لذلك يقبل كل توصيل صحيح مهما كان ترتيب الأسلاك، مثل تبديل CH1 وCH2، أو استعمال FG02 بدل FG01، أو تغذية لوحتين بالتسلسل. ويشرح كل خطأ بسببه: قِصَر بين مخرجين، أو جهد تغذية خطأ، أو لوحة تجربة أخرى، أو SQUARE بدل T/S.
 
-بعد التوصيل الصحيح يرسم الراسم الإشارات، وأحرّك المقابض (التردد، ومطال المعلومات، والمقسم P، والمفتاح S1، والوصلة J1) فأرى أثرها كما في المخبر.
+بعد التوصيل الصحيح أشغّل القاطع الرئيسي، فيعمل الراسم.
 
-## طرق التعلّم
+## ماذا أفعل بعد التوصيل
 
-| الوضع | ماذا فيه |
-|---|---|
-| **تعلّمي** | درس قصير لكل تجربة: الفكرة ببساطة، وأمثلة من الواقع، والقانون، وخطوات المقرر. ثم تُرسم الأسلاك واحداً واحداً مع سبب كل سلك. |
-| **وصّلي** | أوصّل وحدي، وتساعدني ثلاثة أسئلة: من يغذّي؟ من يعطي الإشارة؟ أين أنظر؟ ومعها تلميح عند الحاجة. |
-| **من الذاكرة** | بلا تلميحات، مع وقت ونجوم. التجربة الأقل نجوماً تُقترح أولاً. |
-| **امتحان تجريبي** | على شكل الامتحان الحقيقي: قرعة تجربة، ثم التوصيل (50)، ثم صفحة التجربة: قراءة الراسم والحساب ونسبة الخطأ (20)، ثم أسئلة فهم من كل التجارب (30). |
+كل تجربة ثلاث محطات: **الفكرة**، ثم **التوصيل** (خطوة بخطوة أو وحدي)، ثم **التجربة**:
+
+- **المقابض** دائرية وحولها أرقامها: أضغط الرقم فيدور المقبض إليه، أو أديره بالسحب أو بعجلة الفأرة أو بالأسهم.
+- **الراسم:** ‏VOLTS/DIV وTIME/DIV وPOSITION والقدح وAC/DC/GND وAutoset، ومؤشرات تبيّن Vpp وVp والدور، وVmax وVmin في AM.
+- **الدارة من الداخل:** أقصر J1 وJ2، وأحرّك القلب داخل الوشيعة، وأرصّ لفّاتها، وأضغط الكريستالة، وأرى القيم قبل التغيير وبعده.
+- **القانون:** لكل تجربة قانونها الحي: ألمس رمزاً فيه فيظهر المقبض الذي يحرّكه، وأرى كيف يتغيّر الناتج، ثم أركّب القانون قطعة قطعة من ذاكرتي.
+- **قياساتي:** أسجّل كل قراءة في جدول، ومنه منحنى الربح، وتردد القطع، ونسبة الخطأ عن النظري.
+
+الأرقام من دفتر المخبر، وما لم يقسه الدفتر مأخوذ من المقرر ومكتوب بجانبه. رصّ الوشيعة والضغط على الكريستالة تقريبيان.
 
 ## القاعدة التي جعلتني أحفظ التوصيل
 
@@ -66,11 +66,11 @@
 ## التقنية
 
 - ملف HTML واحد: SVG للبورد، وJavaScript عادي بلا مكتبات ولا خادم، وخط Zain.
-- التقدّم (النجوم وسجلّ الامتحانات) يُحفظ في المتصفح نفسه (localStorage).
+- القراءات والتجارب التي وصّلتها تُحفظ في المتصفح نفسه (localStorage).
 - رابط مباشر لكل تجربة، مثل `#e21` للتعديل المطالي.
 - الموقع تطبيق ويب قابل للتثبيت (manifest وservice worker)، فيعمل بلا إنترنت بعد أول فتح.
-- تطبيق Android صغير (نحو 0.5MB) يعرض الصفحة نفسها من داخله، بلا إنترنت.
 - الخط Zain مرخّص برخصة SIL Open Font License، ونصّها في `FONT-LICENSE-Zain-OFL.txt`.
+- رموز القوانين بخط STIX، ورخصته في `FONT-LICENSE-STIX.txt`.
 
 **تشغيله محلياً:** افتحي `index.html` في أي متصفح.
 
@@ -85,9 +85,11 @@
 
 ## English
 
-An interactive wiring simulator for the **Yildirim Y-0024** analog and digital communication training set, built so I could practise wiring the 12 lab experiments (oscillators, active filters, AM, DSB, FM) at home before a practical exam where the experiment is drawn by lot.
+An interactive wiring simulator for the **Yildirim Y-0024** analog and digital communication training set, built so I could practise wiring the 12 lab experiments (oscillators, active filters, AM, DSB, FM) at home, the way I do them on the real board.
 
 - The board, units, jack names and positions follow photos of the real lab board.
 - Wiring is checked as a circuit, not wire by wire: connected jacks are merged with union-find (including links printed inside each panel) and compared with the solution's nets, so any equivalent wiring is accepted and every mistake is explained.
-- Learn, practise, recall and mock-exam modes; the oscilloscope shows the expected signals once the wiring is correct.
-- One self-contained HTML file, no dependencies. Progress is stored in `localStorage`.
+- Wire it step by step or on your own, switch the main power on, then turn the real knobs: generators, VOLTS/DIV, TIME/DIV, trigger. Every trace is computed live, with cursors for Vpp, Vp and period.
+- Short the jumpers, move the coil core or squeeze the crystal and compare before and after. Log your own readings to get the gain curve, cutoff and error.
+- Every law is live: tap a symbol to get the knob behind it, watch the result change, then rebuild the formula from memory.
+- One self-contained HTML file, no dependencies. Readings are stored in `localStorage`.
